@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de Estudos — Concurso ANPD</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#14282c;--mute:#55696d;--line:#cbd8d7;--acc:#0b6e69;--ok:#dcefe3}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c1f;--card:#172a2e;--ink:#e4eeec;--mute:#9db3b4;--line:#2d464b;--acc:#55c7bb;--ok:#1d3d31}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:1rem 1rem 6rem}
+h1{font:700 1.7rem/1.2 Georgia,serif;margin:.5rem 0}
+progress{width:100%;height:.6rem;accent-color:var(--acc)}
+details.tema{margin:1rem 0;border-top:3px solid var(--acc);background:var(--card);padding:0 .9rem}
+summary{cursor:pointer;padding:.8rem 0;font:700 1.1rem Georgia,serif}
+.cont{color:var(--mute);font-size:.88rem}
+.u{border-top:1px solid var(--line);padding:.8rem .4rem}.u.done{background:var(--ok)}
+.u.sub{margin-left:1rem}.u h3{font-size:1rem;margin:0}
+ul{margin:.3rem 0;padding-left:1.2rem;color:var(--mute);font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.4rem}
+label,button,.file{border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);cursor:pointer}
+label:has(:checked){border-color:var(--acc);font-weight:600}
+input{accent-color:var(--acc)}button{color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc)}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:.6rem;justify-content:center;margin:0}
+#msg{width:100%;text-align:center;font-size:.85rem}
+</style></head><body><main>
+<h1>Checklist de Estudos — Concurso ANPD</h1>
+<div id="geral"></div>
+<p class="cont">Uma matéria conta como coberta quando as 4 etapas estão marcadas. O progresso fica salvo neste navegador.</p>
+<div class="row"><button id="exp">Salvar backup</button><label class="file">Restaurar backup<input id="imp" type="file" accept=".json" hidden></label></div>
+<div id="app"></div></main>
+<div id="bar" class="row"><button id="sel">Copiar selecionados (0)</button><button id="clr">Limpar seleção</button><span id="msg" role="status"></span></div>
+
+<script type="text/plain" id="dados">
+# Língua Portuguesa
+1 Compreensão e interpretação de textos
+- Compreensão e interpretação de textos de gêneros variados.
+2 Tipologia e gêneros textuais
+- Reconhecimento de tipos textuais.
+- Reconhecimento de gêneros textuais.
+3 Ortografia
+- Domínio da ortografia oficial.
+4 Coesão textual
+- Domínio dos mecanismos de coesão textual.
+4.1 Elementos de coesão e sequenciação
+- Emprego de elementos de referenciação.
+- Emprego de elementos de substituição.
+- Emprego de elementos de repetição.
+- Emprego de conectores.
+- Emprego de outros elementos de sequenciação textual.
+4.2 Tempos e modos verbais
+- Emprego de tempos verbais.
+- Emprego de modos verbais.
+5 Estrutura morfossintática do período
+- Domínio da estrutura morfossintática do período.
+5.1 Classes de palavras
+- Emprego das classes de palavras.
+5.2 Coordenação
+- Relações de coordenação entre orações.
+- Relações de coordenação entre termos da oração.
+5.3 Subordinação
+- Relações de subordinação entre orações.
+- Relações de subordinação entre termos da oração.
+5.4 Pontuação
+- Emprego dos sinais de pontuação.
+5.5 Concordância
+- Concordância verbal.
+- Concordância nominal.
+5.6 Regência
+- Regência verbal.
+- Regência nominal.
+5.7 Crase
+- Emprego do sinal indicativo de crase.
+5.8 Colocação pronominal
+- Colocação dos pronomes átonos.
+6 Reescrita de frases e parágrafos
+- Reescrita de frases e parágrafos do texto.
+6.1 Significação
+- Significação das palavras.
+6.2 Substituição
+- Substituição de palavras.
+- Substituição de trechos de texto.
+6.3 Reorganização
+- Reorganização da estrutura de orações.
+- Reorganização da estrutura de períodos do texto.
+6.4 Reescrita por gênero e formalidade
+- Reescrita de textos de diferentes gêneros.
+- Reescrita de textos de diferentes níveis de formalidade.
+7 Correspondência oficial
+- Estudo conforme o Manual de Redação da Presidência da República.
+7.1 Aspectos gerais
+- Aspectos gerais da redação oficial.
+7.2 Expedientes oficiais
+- Finalidade dos expedientes oficiais.
+7.3 Adequação da linguagem
+- Adequação da linguagem ao tipo de documento.
+7.4 Adequação do formato
+- Adequação do formato do texto ao gênero.
+# Ética Pública e Responsabilidade Profissional
+1 Decreto nº 1.171/1994 — Fundamentos da ética pública
+- Fundamentos da ética pública.
+1.1 Fundamentos e princípios éticos
+- Interesse público.
+- Dignidade.
+- Justiça.
+- Responsabilidade.
+- Relações entre deveres, consequências e virtudes profissionais.
+- Conflitos entre valores em decisões públicas.
+2 Lei nº 8.112/1990 — Deveres profissionais
+- Deveres profissionais dos servidores públicos.
+2.1 Conduta e responsabilidade profissional
+- Imparcialidade.
+- Probidade.
+- Diligência.
+- Respeito.
+- Autonomia técnica e responsabilidade.
+- Limites da obediência hierárquica.
+- Uso adequado de informação e recursos públicos.
+3 Conflitos de interesses e imparcialidade
+3.1 Lei nº 12.813/2013 — Conflito de interesses
+- Identificação de interesses privados em conflito com a função pública.
+- Medidas de prevenção.
+- Medidas de consulta.
+- Medidas de encaminhamento.
+- Estudo dos arts. 3º a 5º, 8º e 10.
+3.2 Lei nº 9.784/1999 — Impedimento e suspeição
+- Hipóteses de impedimento.
+- Hipóteses de suspeição.
+- Comunicação de situações de impedimento ou suspeição.
+- Abstenção quando exigida.
+- Estudo dos arts. 18 a 21.
+# Noções de Regulação e Agências Reguladoras
+1 O papel regulador do Estado
+1.1 Pressupostos, objetivos e instrumentos
+- Pressupostos da regulação estatal.
+- Objetivos da regulação.
+- Instrumentos de regulação.
+1.2 Conceitos básicos
+- Regulação econômica.
+- Regulação social.
+- Externalidades.
+- Bens públicos.
+- Bens comuns.
+- Assimetria de informação.
+- Seleção adversa.
+- Perigo moral (moral hazard).
+- Falhas de mercado.
+- Barreiras de entrada.
+1.3 Estado e regulação
+- Estado e regulação.
+- Falhas de governo.
+- Conceito de regulação.
+- Conceito de desregulação.
+- Conceito de re-regulação.
+2 Lei nº 13.848/2019
+- Lei das Agências Reguladoras.
+3 Governança regulatória
+- Conceitos e fundamentos da governança regulatória.
+4 Intervenções e estratégias regulatórias
+- Intervenções regulatórias.
+- Estratégias regulatórias.
+5 Agenda Regulatória
+- Agenda Regulatória.
+- Processo de participação social.
+- Processo de controle social.
+6 Ferramentas de planejamento regulatório
+- Ferramentas de planejamento regulatório.
+7 Monitoramento e revisões da Agenda Regulatória
+- Monitoramento da Agenda Regulatória.
+- Revisões da Agenda Regulatória.
+8 Métodos de avaliação de resultado regulatório
+- Métodos de avaliação de resultado regulatório.
+9 Regulação Responsiva
+- Conceitos e fundamentos da regulação responsiva.
+10 Agências Reguladoras
+- Histórico das agências reguladoras.
+- Conceito.
+- Características.
+- Controle das agências reguladoras.
+11 Entidades reguladoras federais no Brasil
+11.1 Estrutura jurídica e funções
+- Estrutura jurídica.
+- Funções das entidades reguladoras federais.
+11.2 Autonomia e poder normativo
+- Autonomia administrativa.
+- Poder normativo.
+12 Transformação digital e regulação
+12.1 Tecnologias na atuação regulatória
+- Uso de dados na atuação regulatória e fiscalizatória.
+- Uso de tecnologias digitais na atuação regulatória e fiscalizatória.
+- Uso de inteligência artificial na atuação regulatória e fiscalizatória.
+12.2 Limitações e riscos tecnológicos
+- Limitações do uso de novas tecnologias no setor público.
+- Riscos associados ao uso de novas tecnologias no setor público.
+- Problemas associados ao uso de novas tecnologias no setor público.
+13 LINDB — Decreto-Lei nº 4.657/1942
+- Estudo dos arts. 20 a 30.
+14 Lei nº 13.874/2019
+- Lei da Liberdade Econômica.
+# Noções de Direito Administrativo
+1 Conceito e fontes do Direito Administrativo
+- Conceito de Direito Administrativo.
+- Fontes do Direito Administrativo.
+1.1 Regime jurídico-administrativo
+- Conceito de regime jurídico-administrativo.
+- Princípios do Direito Administrativo.
+1.2 Princípios da Administração Pública
+- Princípios da Administração Pública.
+2 Ato administrativo
+2.1 Elementos e características
+- Conceito.
+- Requisitos.
+- Atributos.
+- Classificação.
+- Espécies.
+2.2 Extinção do ato administrativo
+- Cassação.
+- Anulação.
+- Revogação.
+- Convalidação.
+2.3 Decadência administrativa
+- Conceito e hipóteses de decadência administrativa.
+3 Agentes públicos
+3.1 Lei nº 8.112/1990
+- Regime jurídico dos servidores públicos civis da União.
+3.2 Disposições constitucionais aplicáveis
+- Disposições constitucionais relativas aos agentes públicos.
+4 Poderes da Administração Pública
+4.1 Espécies de poderes administrativos
+- Poder hierárquico.
+- Poder disciplinar.
+- Poder regulamentar.
+- Poder de polícia.
+4.2 Uso e abuso do poder
+- Uso do poder.
+- Abuso do poder.
+5 Regime jurídico-administrativo
+5.1 Conceito
+- Conceito de regime jurídico-administrativo.
+5.2 Princípios da Administração Pública
+- Princípios expressos.
+- Princípios implícitos.
+6 Organização administrativa
+6.1 Formas de organização
+- Centralização.
+- Descentralização.
+- Concentração.
+- Desconcentração.
+6.2 Estrutura administrativa
+- Administração direta.
+- Administração indireta.
+6.3 Entidades da Administração indireta
+- Autarquias.
+- Fundações públicas.
+- Empresas públicas.
+- Sociedades de economia mista.
+7 Controle da Administração Pública
+7.1 Controle administrativo
+- Controle exercido pela própria Administração Pública.
+7.2 Controle judicial
+- Controle judicial da Administração Pública.
+7.3 Controle legislativo
+- Controle legislativo da Administração Pública.
+7.4 Improbidade administrativa
+- Lei nº 8.429/1992.
+- Alterações da Lei de Improbidade Administrativa.
+8 Processo administrativo
+8.1 Lei nº 9.784/1999
+- Processo administrativo no âmbito da Administração Pública Federal.
+- Alterações da Lei nº 9.784/1999.
+9 Competência administrativa
+9.1 Conceito e exercício
+- Conceito de competência administrativa.
+- Exercício da competência.
+9.2 Delegação e avocação
+- Delegação de competência.
+- Avocação de competência.
+10 Lei de Acesso à Informação
+- Lei nº 12.527/2011.
+- Alterações da Lei de Acesso à Informação.
+- Decreto nº 7.724/2012 e alterações.
+- Decreto nº 7.845/2012 e alterações.
+11 Lei nº 9.986/2000
+11.1 Dirigentes das agências reguladoras
+- Requisitos para investidura dos dirigentes.
+- Mandatos não coincidentes.
+- Vedações.
+- Perda do mandato.
+- Período de quarentena.
+# Noções de Proteção de Dados Pessoais, Proteção de Crianças e Adolescentes no Ambiente Digital e Obrigações das Plataformas Digitais
+1 Direitos fundamentais e ambiente digital
+1.1 Privacidade e proteção de dados
+- Privacidade.
+- Proteção de dados pessoais.
+1.2 Proteção de dados como direito fundamental
+- Proteção de dados pessoais como direito fundamental.
+2 Lei Geral de Proteção de Dados Pessoais — Lei nº 13.709/2018
+- Estudo da LGPD e suas alterações.
+2.1 Conceitos fundamentais e aplicação
+- Conceitos fundamentais.
+- Âmbito de aplicação.
+- Hipóteses de não aplicação.
+2.2 Categorias de dados e técnicas
+- Dados pessoais.
+- Dados pessoais sensíveis.
+- Dados anonimizados.
+- Pseudonimização.
+2.3 Princípios da proteção de dados pessoais
+- Princípios da LGPD.
+2.4 Bases legais
+- Hipóteses legais para o tratamento de dados pessoais.
+2.5 Direitos dos titulares
+- Direitos dos titulares de dados pessoais.
+2.6 Agentes de tratamento
+- Agentes de tratamento.
+- Responsabilidades dos agentes de tratamento.
+2.7 Encarregado
+- Encarregado pelo tratamento de dados pessoais.
+2.8 Resolução CD/ANPD nº 18/2024
+- Estudo da Resolução CD/ANPD nº 18, de 16 de julho de 2024.
+2.9 Segurança e incidentes
+- Segurança no tratamento de dados pessoais.
+- Boas práticas.
+- Comunicação de incidentes de segurança.
+2.10 Transferência internacional
+- Noções de transferência internacional de dados pessoais.
+2.11 Fiscalização e sanções
+- Noções de fiscalização.
+- Sanções administrativas.
+2.12 Setor público
+- Proteção de dados pessoais no setor público.
+3 Proteção de crianças e adolescentes em ambientes digitais
+- Lei nº 15.211/2025 e alterações.
+- Decreto nº 12.880/2026.
+3.1 Doutrina da proteção integral
+- Doutrina da proteção integral.
+3.2 Melhor interesse
+- Princípio do melhor interesse da criança e do adolescente.
+3.3 Direitos no ambiente digital
+- Direitos de crianças e adolescentes no ambiente digital.
+3.4 Tratamento de dados pessoais
+- Tratamento de dados pessoais de crianças.
+- Tratamento de dados pessoais de adolescentes.
+3.5 Âmbito de aplicação e conceitos
+- Produtos direcionados a crianças e adolescentes.
+- Serviços direcionados a crianças e adolescentes.
+- Produtos de acesso provável por crianças e adolescentes.
+- Serviços de acesso provável por crianças e adolescentes.
+- Perfilamento.
+- Caixas de recompensa (loot boxes).
+- Lojas de aplicações.
+3.6 Deveres de prevenção
+- Configurações padrão mais protetivas.
+- Gestão de riscos.
+- Prevenção do uso compulsivo.
+3.7 Aferição de idade
+- Mecanismos de aferição de idade.
+3.8 Supervisão parental
+- Instrumentos e mecanismos de supervisão parental.
+3.9 Serviços e ambientes digitais
+- Jogos eletrônicos.
+- Publicidade digital.
+- Redes sociais.
+3.10 Prevenção e resposta a violações
+- Prevenção de violações graves.
+- Canais de notificação.
+- Remoção de conteúdo.
+3.11 Transparência e prestação de contas
+- Obrigações de transparência.
+- Prestação de contas.
+3.12 Governança e sanções
+- Governança.
+- Sanções.
+4 Marco Civil da Internet
+- Lei nº 12.965/2014.
+- Decreto nº 12.975/2026.
+- Decreto nº 12.976/2026.
+4.1 Competências da ANPD e regulação de plataformas
+- Competências da ANPD na implementação do Marco Civil da Internet.
+- Proteção de mulheres no ambiente digital.
+- Regulação de plataformas digitais.
+4.2 Responsabilidade dos provedores
+- Regime de responsabilidade dos provedores de aplicação por conteúdo gerado por terceiros.
+- Interpretação do Supremo Tribunal Federal sobre o tema.
+4.3 Obrigações dos provedores
+- Obrigações de transparência.
+- Prestação de contas.
+- Canais de denúncia.
+- Gestão de riscos sistêmicos dos provedores.
+5 Agência Nacional de Proteção de Dados (ANPD)
+5.1 Competências e atribuições institucionais
+- Competências institucionais.
+- Atribuições institucionais.
+5.2 Atuação regulatória e fiscalizatória
+- Atuação em matéria de proteção de dados pessoais.
+- Atuação em matéria de proteção de crianças e adolescentes no ambiente digital.
+- Atuação em matéria de obrigações de plataformas digitais.
+5.3 Regimento Interno da ANPD
+- Resolução CD/ANPD nº 36/2026.
+</script>
+<script>
+const KEY='checklist-anpd-completo-v1',ETAPAS=['Achei material','Estudei','Fiz questões','Revisei'];
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const temas=[];let t,u;
+for(const l of $('#dados').textContent.trim().split('\n')){
+ if(l[0]==='#')temas.push(t={nome:l.slice(2),us:[]});
+ else if(l[0]==='-')u.itens.push(l.slice(2));
+ else{const i=l.indexOf(' '),n=l.slice(0,i);t.us.push(u={n,nome:l.slice(i+1),id:temas.length+'|'+n,itens:[],pai:null});
+  if(n.includes('.'))u.pai=t.us.find(x=>x.n===n.split('.')[0])}
+}
+temas.forEach(t=>t.us.forEach(u=>{u.filhos=t.us.filter(x=>x.pai===u);u.tema=t}));
+let st={},ok=true;const sel=new Set();
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}aviso()};
+const aviso=()=>{if(!ok)$('#msg').textContent='Este navegador não está salvando. Use "Salvar backup".'};
+const ementa=u=>[`${u.n}. ${u.nome}`,...u.itens.map(i=>'- '+i),...u.filhos.map(ementa)].join('\n');
+function copiar(lista){
+ let ant;const corpo=lista.map(u=>{let s='';if(u.tema!==ant)s=(ant=u.tema).nome+'\n';if(u.pai&&!lista.includes(u.pai))s+=`(${u.pai.n}. ${u.pai.nome})\n`+u.pai.itens.map(i=>'- '+i+'\n').join('');return s+ementa(u)}).join('\n\n');
+ const txt=`Crie um MD com o conteúdo do edital apresentado a seguir:\n\n${corpo}\n\nO MD será utilizado para fins de estudo e para propósitos consultivos. apresente os conceitos claramente, apresen-te-os por agrupamento semântico e acompanhe cada definição com um exemplo concreto e também discrimine um esclarecimento entre o conceito apresentado e outros conceitos similares e que podem causar confusão ou serem motivo de pegadinhas. No que for possível aponte qual a referência teórica para a definição ou ideia sendo apresentada.`;
+ const fim=v=>{$('#msg').textContent=v?'Prompt copiado.':'Não foi possível copiar neste navegador.'};
+ const antigo=()=>{const a=el('textarea');a.value=txt;document.body.append(a);a.select();let v=false;try{v=document.execCommand('copy')}catch(e){}a.remove();fim(v)};
+ navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>fim(true),antigo):antigo();
+}
+const folhas=t=>t.us.filter(u=>!u.filhos.length);
+const feita=u=>ETAPAS.every((_,i)=>st[u.id]?.[i]);
+function resumo(box,us){
+ const n=us.filter(feita).length,p=el('progress');p.max=us.length;p.value=n;
+ box.replaceChildren(el('div','cont',`${n} de ${us.length} matérias cobertas, faltam ${us.length-n}. `+ETAPAS.map((e,i)=>`${e}: ${us.filter(u=>st[u.id]?.[i]).length}`).join(', ')),p);
+}
+const upd=[];
+function atualizar(){upd.forEach(f=>f());resumo($('#geral'),temas.flatMap(folhas));$('#sel').textContent=`Copiar selecionados (${sel.size})`}
+function marca(txt,on,fn){const l=el('label'),c=el('input');c.type='checkbox';c.checked=on;c.onchange=()=>fn(c.checked);l.append(c,' '+txt);return l}
+function montar(){
+ upd.length=0;$('#app').replaceChildren(...temas.map((t,k)=>{
+  const d=el('details','tema'),s=el('summary',null,`${k+1}. ${t.nome}`),r=el('div');d.open=k===0;d.append(s,r);
+  upd.push(()=>resumo(r,folhas(t)));
+  for(const u of t.us){
+   const b=el('div','u'+(u.pai?' sub':'')),ul=el('ul'),row=el('div','row');ul.append(...u.itens.map(i=>el('li',null,i)));
+   b.append(el('h3',null,`${u.n}. ${u.nome}`),ul);
+   if(u.filhos.length){const c=el('div','cont');b.append(c);upd.push(()=>c.textContent=`${u.filhos.filter(feita).length} de ${u.filhos.length} subtópicos cobertos`)}
+   else{ETAPAS.forEach((e,i)=>row.append(marca(e,!!st[u.id]?.[i],v=>{(st[u.id]??=[])[i]=v;save();atualizar()})));upd.push(()=>b.classList.toggle('done',feita(u)))}
+   const a=el('div','row'),btn=el('button',null,'Copiar prompt');btn.onclick=()=>copiar([u]);
+   a.append(btn,marca('Selecionar',sel.has(u),v=>{v?sel.add(u):sel.delete(u);atualizar()}));
+   b.append(row,a);d.append(b);
+  }
+  return d}));
+ atualizar();
+}
+$('#sel').onclick=()=>{const l=temas.flatMap(t=>t.us).filter(u=>sel.has(u)&&!sel.has(u.pai));l.length?copiar(l):$('#msg').textContent='Marque "Selecionar" em algum tópico.'};
+$('#clr').onclick=()=>{sel.clear();montar()};
+$('#exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));a.download='progresso_ANPD.json';a.click()};
+$('#imp').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!v||typeof v!=='object')throw 0;st=v;save();montar();$('#msg').textContent='Backup restaurado.'}catch(x){$('#msg').textContent='Arquivo de backup inválido.'}e.target.value=''};
+montar();aviso();
+</script></body></html>

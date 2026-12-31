@@ -1,0 +1,813 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPsec, DNSSEC, SPF, DKIM e DMARC</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--tx:#17212f;--mu:#566478;--ln:#cbd4df;--mk:#ffe27a;--ip:#1d5fd1;--dn:#087a68;--sp:#a35a00;--dk:#6b40c4;--dm:#b8295f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101824;--card:#182333;--tx:#e4eaf3;--mu:#9fadc1;--ln:#33435a;--mk:#6b5600;--ip:#7fabff;--dn:#4fd1bb;--sp:#f0ae55;--dk:#b99cff;--dm:#ff85b0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+header,main{max-width:820px;margin:auto;padding:16px}h1,h2,h3,h4{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.2}
+header h1{font-size:2.1rem;margin:.6em 0 .2em}nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ln);padding:8px 16px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+nav a,button,select{font:inherit;font-size:.9rem;color:var(--c,var(--tx));background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:4px 10px;text-decoration:none;cursor:pointer}
+.ip{--c:var(--ip)}.dn{--c:var(--dn)}.sp{--c:var(--sp)}.dk{--c:var(--dk)}.dm{--c:var(--dm)}
+section{background:var(--card);border-top:6px solid var(--c,var(--mu));border-radius:4px;padding:4px 20px 14px;margin:0 0 22px}
+section h1{color:var(--c,var(--tx));font-size:1.55rem}h2{font-size:1.22rem;border-bottom:1px solid var(--ln);padding-bottom:4px;margin-top:1.8em}
+a{color:var(--c,var(--ip))}mark{background:var(--mk);color:inherit;padding:0 2px}code,pre{font-family:ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}pre{background:var(--bg);padding:12px;overflow-x:auto}
+.ex{border-left:3px solid var(--c,var(--mu));padding-left:12px;color:var(--mu)}.trap,.key,.nv-box{display:block;padding:10px 14px;border-radius:6px;border:1.5px solid var(--dm);background:color-mix(in srgb,var(--dm) 9%,transparent)}
+.key{border-color:var(--c,var(--ip));background:color-mix(in srgb,var(--c,var(--ip)) 9%,transparent)}.nv-box{border-style:dashed}.ref{font-size:.85rem;color:var(--mu)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border:1px solid var(--ln);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}
+.dg{margin:22px 0;border:1px solid var(--ln);border-radius:8px;padding:14px}figcaption{font-weight:700;margin-bottom:10px}small{display:block;color:var(--mu);margin-top:8px}
+.map,.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.map a,.n{border:2px solid var(--c,var(--ln));border-radius:8px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--tx)}.map b{display:block;color:var(--c);font-size:1.15rem}
+.fl>i,i.d{display:block;text-align:center;color:var(--mu);font-style:normal}.on{border-color:var(--ip)}.br{margin-top:8px}
+.pk{display:flex;gap:3px;font-size:.75rem;text-align:center}.pk span{flex:1;border:1.5px solid var(--ip);padding:8px 2px;overflow-wrap:anywhere}.pk .h{background:color-mix(in srgb,var(--ip) 22%,transparent)}.pk .nv{border-width:3px}.pk .c{background:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--ip) 30%,transparent) 5px 9px)}
+.sim{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sim fieldset{flex:1;min-width:180px;border:2px solid var(--ln);border-radius:8px}.sim fieldset.ok{border-color:var(--dn)}.sim label{display:block}.sim i{font-weight:700;font-style:normal}.f{font-size:.9rem}
+output{display:block;margin-top:10px;padding:12px;border-radius:8px;border:2px solid var(--c);font-weight:700}
+.pg{border:1px solid var(--ln);border-radius:6px;padding:8px 12px;margin:6px 0}summary{cursor:pointer;font-weight:600}
+body.rev section p:not(.trap,.key),body.rev section>ul,body.rev section>ol:not(:has(.pg)),body.rev pre{display:none}body.rev .dg p,body.rev .pg p{display:block}
+@media print{nav,button{display:none}}</style></head><body>
+<header><h1>IPsec, DNSSEC, SPF, DKIM e DMARC</h1><p>Segurança de redes e defesa cibernética, item 2.2. Grifos marcam o que mais cai; quadros rosados são pegadinhas.</p><button id="rv">Modo revisão</button> <button id="pgb">Abrir/fechar respostas das pegadinhas</button></header>
+<nav><a class="ip" href="#ipsec">IPsec</a><a class="dn" href="#dnssec">DNSSEC</a><a class="dm" href="#email">E-mail</a><a class="sp" href="#spf">SPF</a><a class="dk" href="#dkim">DKIM</a><a class="dm" href="#dmarc">DMARC</a><a class="" href="#comp">Comparação</a><a class="" href="#pegadinhas">Pegadinhas</a><a class="" href="#roteiro">Roteiro</a><a class="" href="#sintese">Síntese</a></nav><main><section id="s1" class=""><h1 id="visão-geral-dois-problemas-de-segurança-diferentes">1. Visão geral: dois problemas de segurança diferentes</h1>
+<p>Os cinco mecanismos do edital não atuam todos no mesmo plano.</p>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Grupo</th>
+<th style="text-align: left;">Mecanismos</th>
+<th style="text-align: left;">Problema principal enfrentado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Segurança do tráfego IP</td>
+<td style="text-align: left;"><strong>IPsec</strong></td>
+<td style="text-align: left;">Proteger pacotes IP em trânsito: confidencialidade, integridade, autenticação da origem e proteção contra repetição, conforme a configuração.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Segurança das respostas DNS</td>
+<td style="text-align: left;"><strong>DNSSEC</strong></td>
+<td style="text-align: left;">Permitir que o resolvedor valide a origem e a integridade dos dados DNS recebidos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Autenticação de domínio no e-mail</td>
+<td style="text-align: left;"><strong>SPF e DKIM</strong></td>
+<td style="text-align: left;">Verificar se o uso de determinados identificadores de domínio no envio da mensagem está autorizado ou criptograficamente validado.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Política e conformidade de e-mail</td>
+<td style="text-align: left;"><strong>DMARC</strong></td>
+<td style="text-align: left;">Relacionar os resultados de SPF/DKIM ao domínio visível no campo <code>From:</code>, publicar política de tratamento e obter relatórios.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="key"><strong>Distinção essencial:</strong> IPsec protege comunicação na camada IP; DNSSEC protege a autenticidade/integridade dos dados do DNS; SPF, DKIM e DMARC são mecanismos de autenticação e política para correio eletrônico. Não são substitutos uns dos outros.</p>
+<figure class="dg"><figcaption>Mapa: o que cada um protege</figcaption><div class="map"><a class="ip" href="#ipsec"><b>IPsec</b>pacotes IP</a><a class="dn" href="#dnssec"><b>DNSSEC</b>dados DNS</a><a class="sp" href="#spf"><b>SPF</b>servidor autorizado</a><a class="dk" href="#dkim"><b>DKIM</b>assinatura da mensagem</a><a class="dm" href="#dmarc"><b>DMARC</b>alinhamento com From: e política</a></div><small></small></figure></section><section id="ipsec" class="ip"><h1 id="ipsec-proteção-de-tráfego-na-camada-ip">2. IPsec — proteção de tráfego na camada IP</h1>
+<h2 id="conceito-e-finalidade">2.1. Conceito e finalidade</h2>
+<p><strong>IPsec (Internet Protocol Security)</strong> é uma arquitetura de protocolos de segurança que protege o tráfego IP por meio de serviços criptográficos. Pode oferecer:</p>
+<ul>
+<li><strong>Confidencialidade:</strong> impede que terceiros não autorizados leiam o conteúdo protegido, por criptografia.</li>
+<li><strong>Integridade:</strong> permite detectar alterações não autorizadas nos dados.</li>
+<li><strong>Autenticação da origem dos dados:</strong> permite verificar que o pacote protegido veio de uma entidade que possui o material criptográfico esperado.</li>
+<li><strong>Proteção contra replay:</strong> permite detectar/rejeitar pacotes válidos capturados anteriormente e retransmitidos por um atacante.</li>
+<li><strong>Controle de acesso:</strong> políticas determinam quais fluxos devem ser protegidos, descartados ou encaminhados sem proteção.</li>
+</ul>
+<p>O IPsec opera na <strong>camada de rede (camada IP)</strong>. Por isso, pode proteger tráfego de diferentes aplicações sem exigir que cada aplicação implemente sua própria criptografia.</p>
+<p class="ex"><strong>Exemplo concreto:</strong> uma organização estabelece uma VPN IPsec entre a rede de uma filial e seu datacenter. Pacotes IP que atravessam a Internet são encapsulados e protegidos criptograficamente. Aplicações internas — como acesso a arquivos, sistemas web e banco de dados — podem usar o túnel sem precisar conhecer os detalhes criptográficos do IPsec.</p>
+<p class="ref"><strong>Referência teórica:</strong> RFC 4301, <em>Security Architecture for the Internet Protocol</em>, especialmente as seções sobre objetivos, serviços de segurança, associações de segurança e processamento de tráfego.</p>
+<h2 id="componentes-e-protocolos-fundamentais">2.2. Componentes e protocolos fundamentais</h2>
+<h3 id="ah-authentication-header">2.2.1. AH — Authentication Header</h3>
+<p>O <strong>AH (Authentication Header)</strong> é um protocolo IPsec que oferece:</p>
+<ul>
+<li>autenticação da origem dos dados;</li>
+<li>integridade dos campos protegidos do pacote;</li>
+<li>proteção contra replay, quando habilitada.</li>
+</ul>
+<p>O AH <strong><mark>não oferece confidencialidade</mark></strong>: não criptografa o conteúdo transportado.</p>
+<p>Além disso, como protege partes do cabeçalho IP que não podem mudar durante o trânsito, pode apresentar dificuldades em cenários com NAT (Network Address Translation), que altera endereços e/ou portas.</p>
+<p class="ex"><strong>Exemplo:</strong> dois roteadores estabelecem uma associação IPsec com AH para que o receptor consiga verificar a integridade e a origem dos pacotes, mas o conteúdo continua legível para quem conseguir observá-lo.</p>
+<p class="trap"><strong>Pegadinha:</strong> AH não significa “criptografia”. Ele autentica e protege a integridade, mas não torna o conteúdo secreto.</p>
+<h3 id="esp-encapsulating-security-payload">2.2.2. ESP — Encapsulating Security Payload</h3>
+<p>O <strong>ESP (Encapsulating Security Payload)</strong> <mark>é o protocolo IPsec mais utilizado</mark> em VPNs. Pode oferecer:</p>
+<ul>
+<li>confidencialidade por criptografia;</li>
+<li>integridade e autenticação da origem dos dados, quando configuradas;</li>
+<li>proteção contra replay.</li>
+</ul>
+<p>A autenticação/integridade do ESP é normalmente fornecida por mecanismos criptográficos autenticados ou por algoritmos de integridade associados à criptografia.</p>
+<p class="ex"><strong>Exemplo:</strong> em uma VPN entre matriz e filial, o ESP cifra os dados dos pacotes transportados pelo túnel, de modo que um observador na Internet não consiga ler o tráfego protegido.</p>
+<p class="trap"><strong>Pegadinha:</strong> ESP não deve ser definido simplesmente como “protocolo de criptografia”. Ele pode fornecer um conjunto de serviços, incluindo confidencialidade e integridade/autenticação. A disponibilidade de cada serviço depende do modo e dos algoritmos configurados.</p>
+<h3 id="ah-versus-esp">2.2.3. AH versus ESP</h3>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">AH</th>
+<th style="text-align: left;">ESP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Confidencialidade</td>
+<td style="text-align: left;">Não</td>
+<td style="text-align: left;">Sim, quando configurada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Integridade/autenticação</td>
+<td style="text-align: left;">Sim</td>
+<td style="text-align: left;">Sim, quando configuradas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proteção contra replay</td>
+<td style="text-align: left;">Pode oferecer</td>
+<td style="text-align: left;">Pode oferecer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uso comum em VPN</td>
+<td style="text-align: left;">Menos comum</td>
+<td style="text-align: left;">Muito comum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Compatibilidade com NAT</td>
+<td style="text-align: left;">Problemática</td>
+<td style="text-align: left;">Pode funcionar com NAT Traversal</td>
+</tr>
+</tbody>
+</table></div>
+<p class="key"><strong>Regra de prova:</strong> se a questão disser que AH cifra os dados, está errada. Se disser que ESP necessariamente oferece todos os serviços em qualquer configuração, também está errada.</p>
+<h2 id="modos-de-operação">2.3. Modos de operação</h2>
+<h3 id="modo-transporte">2.3.1. Modo transporte</h3>
+<p>No <strong>modo transporte</strong>, a proteção IPsec é aplicada principalmente à carga útil (payload) do pacote IP original. O cabeçalho IP original permanece como cabeçalho externo.</p>
+<p>É comum em comunicação host-a-host.</p>
+<p class="ex"><strong>Exemplo:</strong> dois servidores estabelecem IPsec diretamente entre si. O tráfego entre eles é protegido sem criar um novo cabeçalho IP externo para encapsular o pacote inteiro.</p>
+<h3 id="modo-túnel">2.3.2. Modo túnel</h3>
+<p>No <strong>modo túnel</strong>, o pacote IP original inteiro é encapsulado e protegido, recebendo um novo cabeçalho IP externo. É muito utilizado em VPNs gateway-a-gateway e host-a-gateway.</p>
+<p class="ex"><strong>Exemplo:</strong> um gateway da filial recebe um pacote destinado à rede corporativa, encapsula-o em outro pacote IP e o envia ao gateway da matriz. O pacote original fica protegido dentro do túnel.</p>
+<h3 id="transporte-versus-túnel">2.3.3. Transporte versus túnel</h3>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspecto</th>
+<th style="text-align: left;">Transporte</th>
+<th style="text-align: left;">Túnel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">O que é protegido/encapsulado</td>
+<td style="text-align: left;">Principalmente a carga útil do pacote original</td>
+<td style="text-align: left;">Pacote IP original inteiro</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cabeçalho IP externo</td>
+<td style="text-align: left;">É o cabeçalho original</td>
+<td style="text-align: left;">É um novo cabeçalho</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cenário típico</td>
+<td style="text-align: left;">Host a host</td>
+<td style="text-align: left;">Gateway a gateway; host a gateway</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uso frequente</td>
+<td style="text-align: left;">Proteção entre sistemas finais</td>
+<td style="text-align: left;">VPNs entre redes</td>
+</tr>
+</tbody>
+</table></div>
+<p class="trap"><strong>Pegadinha:</strong> “modo túnel” não é sinônimo de “criptografia mais forte”. A diferença é a forma de encapsulamento e a estrutura do pacote protegido, não uma categoria superior de algoritmo criptográfico.</p>
+<figure class="dg"><figcaption>Transporte × túnel (com ESP cifrando)</figcaption><p>Pacote original</p><div class="pk"><span class="">Cabeçalho IP original</span><span class="">Payload</span></div><p>Modo transporte</p><div class="pk"><span class="">IP original</span><span class="h">ESP</span><span class="c">Payload</span><span class="h">Trailer/ICV</span></div><p>Modo túnel</p><div class="pk"><span class="nv">IP novo</span><span class="h">ESP</span><span class="c">IP original</span><span class="c">Payload</span><span class="h">Trailer/ICV</span></div><small>Listrado = cifrado. No túnel, até o cabeçalho IP original fica oculto.</small></figure><h2 id="associações-de-segurança-sa">2.4. Associações de Segurança (SA)</h2>
+<p>Uma <strong>Security Association (SA)</strong> é uma relação lógica que define os parâmetros de segurança aplicáveis a determinado tráfego IPsec. Entre os parâmetros estão protocolo (AH ou ESP), algoritmos, chaves, modo, temporizadores e informações para processamento.</p>
+<p>Uma SA <mark>é <strong>unidirecional</strong></mark>: em regra, para comunicação protegida nos dois sentidos, são necessárias SAs distintas para cada direção.</p>
+<p>As SAs são identificadas, no contexto IPsec, por uma combinação que inclui:</p>
+<ul>
+<li><strong>SPI (Security Parameters Index):</strong> identificador da SA;</li>
+<li>endereço IP de destino;</li>
+<li>protocolo de segurança (AH ou ESP).</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> para o tráfego da matriz para a filial existe uma SA; para o tráfego da filial para a matriz existe outra SA, com parâmetros próprios.</p>
+<p class="trap"><strong>Pegadinha:</strong> uma SA não equivale necessariamente a uma conexão TCP nem a um túnel bidirecional completo. É uma associação de segurança unidirecional.</p>
+<h2 id="ike-internet-key-exchange">2.5. IKE — Internet Key Exchange</h2>
+<p>O <strong>IKE</strong>, especialmente o IKEv2, é utilizado para negociar, estabelecer, manter e encerrar associações de segurança e para realizar a autenticação dos participantes e a negociação de material criptográfico.</p>
+<p>O IKE não é o protocolo que transporta, por si só, os dados de aplicação protegidos pelo túnel. Essa função é normalmente exercida por ESP (ou, menos frequentemente, AH).</p>
+<p class="ex"><strong>Exemplo:</strong> dois gateways VPN usam IKEv2 para autenticar-se, negociar algoritmos e chaves e estabelecer as SAs ESP que protegerão o tráfego entre as redes.</p>
+<p class="trap"><strong>Pegadinha:</strong> <mark>IKE negocia parâmetros e chaves</mark>; ESP/AH protegem o tráfego IP. Não confundir plano de negociação/gerenciamento de chaves com plano de proteção dos pacotes.</p>
+<h2 id="spd-e-sad">2.6. SPD e SAD</h2>
+<ul>
+<li><strong>SPD (Security Policy Database):</strong> contém políticas que determinam como o tráfego deve ser tratado: protegido por IPsec, descartado ou encaminhado sem proteção.</li>
+<li><strong>SAD (Security Association Database):</strong> contém os parâmetros das SAs efetivamente estabelecidas, utilizados no processamento dos pacotes.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> uma regra da SPD determina que todo tráfego entre <code>10.10.0.0/16</code> e <code>10.20.0.0/16</code> deve ser protegido. A SAD contém as SAs, chaves e parâmetros usados para cumprir essa política.</p>
+<p class="trap"><strong>Pegadinha:</strong> <mark>SPD é a base de políticas</mark>; SAD é a base de associações já estabelecidas. A SPD decide o tratamento; a SAD fornece parâmetros para aplicar a proteção.</p>
+<figure class="dg"><figcaption>Decisão sobre um pacote: SPD → SAD</figcaption><div class="fl"><div class="n">Pacote IP chega</div><i>↓</i><div class="n"><b>SPD</b>: como tratar?</div></div><div class="br"><div class="n">Descartar</div><div class="n">Passar sem proteção</div><div class="n on">Proteger</div></div><i class="d">↓</i><div class="fl"><div class="n">Há SA na <b>SAD</b>? Se não, <b>IKEv2</b> negocia</div><i>↓</i><div class="n"><b>ESP</b> (ou AH) aplica a proteção</div></div><small>Uma SA por direção.</small></figure><h2 id="ipsec-não-é-sinônimo-de-tls-ou-vpn">2.7. IPsec não é sinônimo de TLS ou VPN</h2>
+<ul>
+<li><strong>IPsec:</strong> protege tráfego na camada IP, podendo abranger várias aplicações.</li>
+<li><strong>TLS:</strong> protege uma sessão de aplicação/transporte, sendo utilizado, por exemplo, em HTTPS.</li>
+<li><strong>VPN:</strong> é uma solução/arquitetura de conectividade privada sobre uma infraestrutura compartilhada. Pode usar IPsec, TLS ou outras tecnologias.</li>
+</ul>
+<p>Uma VPN não precisa necessariamente usar IPsec; e IPsec não é exclusivamente uma VPN.</p>
+<hr />
+</section><section id="dnssec" class="dn"><h1 id="dnssec-autenticidade-e-integridade-dos-dados-dns">3. DNSSEC — autenticidade e integridade dos dados DNS</h1>
+<h2 id="conceito-e-finalidade-1">3.1. Conceito e finalidade</h2>
+<p><strong>DNSSEC (Domain Name System Security Extensions)</strong> é um conjunto de extensões ao DNS que permite validar criptograficamente a <strong>origem</strong> e a <strong>integridade</strong> dos dados DNS.</p>
+<p>O DNS tradicional resolve nomes em registros, como A, AAAA e MX, mas não oferece, por si só, autenticação criptográfica das respostas. Um atacante que consiga forjar ou adulterar respostas DNS pode tentar redirecionar usuários para endereços controlados por ele.</p>
+<p>DNSSEC utiliza assinaturas digitais e uma cadeia de confiança para que o resolvedor validador possa verificar se os dados recebidos correspondem aos dados publicados pela zona DNS legítima.</p>
+<p class="ex"><strong>Exemplo concreto:</strong> um resolvedor validante consulta o endereço IP de <code>www.exemplo.com</code>. A resposta contém registros DNS acompanhados dos dados necessários à validação DNSSEC. O resolvedor verifica a cadeia de assinaturas até uma âncora de confiança. Se a resposta tiver sido adulterada, a validação falha e o resolvedor pode tratá-la como inválida.</p>
+<p class="ref"><strong>Referência teórica:</strong> RFC 4033, RFC 4034 e RFC 4035 formam a especificação central clássica; RFC 9364 consolida referências e descreve DNSSEC como prática recomendada atual para autenticação da origem dos dados DNS.</p>
+<h2 id="o-que-dnssec-oferece-e-o-que-não-oferece">3.2. O que DNSSEC oferece — e o que não oferece</h2>
+<p><strong>Oferece:</strong> - autenticação da origem dos dados DNS; - integridade dos dados DNS; - validação de respostas positivas e, por meio de mecanismos específicos, de respostas negativas.</p>
+<p><strong>Não oferece, por si só:</strong> - confidencialidade das consultas DNS; - criptografia do tráfego DNS; - proteção contra todos os ataques à infraestrutura DNS; - garantia de que o endereço publicado é benigno ou que o servidor de destino é seguro; - autenticação do usuário que realiza a consulta.</p>
+<p class="ex"><strong>Exemplo:</strong> DNSSEC pode comprovar que o endereço IP recebido é, de fato, o dado assinado pela zona. Se o próprio administrador legítimo publicar um endereço malicioso, DNSSEC validará corretamente esse dado malicioso: a assinatura comprova autenticidade e integridade, <mark>não a qualidade ou segurança do conteúdo</mark>.</p>
+<p class="trap"><strong>Pegadinha clássica:</strong> <mark>DNSSEC não criptografa consultas nem respostas</mark>. Para confidencialidade do transporte DNS, tecnologias como DNS over TLS (DoT) e DNS over HTTPS (DoH) são relevantes. DoT/DoH, por sua vez, não substituem a validação de autenticidade dos dados proporcionada por DNSSEC.</p>
+<h2 id="registros-e-elementos-fundamentais">3.3. Registros e elementos fundamentais</h2>
+<h3 id="rrsig">3.3.1. RRSIG</h3>
+<p>O registro <strong>RRSIG</strong> contém a assinatura digital associada a um conjunto de registros DNS (RRset). O validador utiliza a chave pública apropriada para verificar se os dados correspondem à assinatura.</p>
+<p class="ex"><strong>Exemplo:</strong> o conjunto de registros A de <code>www.exemplo.com</code> é assinado; a assinatura correspondente é publicada como RRSIG.</p>
+<h3 id="dnskey">3.3.2. DNSKEY</h3>
+<p>O registro <strong>DNSKEY</strong> publica uma chave pública utilizada na validação das assinaturas da zona. A chave privada correspondente permanece sob controle do operador da zona.</p>
+<p class="ex"><strong>Exemplo:</strong> o resolvedor obtém o DNSKEY da zona <code>exemplo.com</code> e o utiliza para verificar a assinatura RRSIG de um conjunto de registros.</p>
+<h3 id="ds-delegation-signer">3.3.3. DS — Delegation Signer</h3>
+<p>O registro <strong>DS</strong> permite estabelecer um elo de confiança entre uma zona filha e sua zona pai. Ele contém um resumo criptográfico (digest) de uma DNSKEY da zona filha.</p>
+<p class="ex"><strong>Exemplo:</strong> a zona <code>.com</code> publica um DS referente à chave da zona <code>exemplo.com</code>. O resolvedor pode verificar que a chave usada pela zona filha corresponde àquela delegada pela zona pai.</p>
+<h3 id="nsec-e-nsec3">3.3.4. NSEC e NSEC3</h3>
+<p><strong>NSEC</strong> e <strong>NSEC3</strong> são mecanismos utilizados para demonstrar a inexistência de determinado nome ou tipo de registro DNS, permitindo validação de respostas negativas.</p>
+<ul>
+<li><strong>NSEC:</strong> encadeia informações sobre nomes existentes na zona e permite provar intervalos nos quais determinado nome não existe.</li>
+<li><strong>NSEC3:</strong> fornece mecanismo semelhante com nomes transformados por hash, reduzindo a exposição direta da enumeração de nomes, embora não a elimine em todos os cenários.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> ao consultar <code>naoexiste.exemplo.com</code>, o servidor pode fornecer dados NSEC/NSEC3 assinados que permitem ao validador verificar que o nome não existe.</p>
+<p class="trap"><strong>Pegadinha:</strong> NSEC/NSEC3 não são mecanismos de criptografia do nome consultado. São mecanismos de prova autenticada de inexistência.</p>
+<h2 id="cadeia-de-confiança">3.4. Cadeia de confiança</h2>
+<p>A validação DNSSEC depende de uma <strong>cadeia de confiança</strong>:</p>
+<ol type="1">
+<li>O resolvedor começa com uma <strong>âncora de confiança</strong> configurada (normalmente associada à raiz).</li>
+<li>Valida os dados da zona raiz.</li>
+<li>Usa registros DS e DNSKEY para validar a delegação para zonas subordinadas.</li>
+<li>Repete o processo até a zona que contém a resposta consultada.</li>
+<li>Valida a assinatura dos registros relevantes.</li>
+</ol>
+<p class="ex"><strong>Exemplo:</strong> para validar um registro de <code>www.exemplo.com</code>, o resolvedor percorre a confiança da raiz para <code>.com</code> e, em seguida, para <code>exemplo.com</code>, verificando as relações criptográficas entre as zonas.</p>
+<p class="trap"><strong>Pegadinha:</strong> a confiança não nasce simplesmente porque a resposta contém uma assinatura. A assinatura precisa estar vinculada a uma cadeia verificável que termine em uma âncora de confiança.</p>
+<figure class="dg"><figcaption>Cadeia de confiança DNSSEC</figcaption><div class="fl"><div class="n"><b>Âncora de confiança</b> no resolvedor</div><i>↓</i><div class="n">Raiz “.”: DNSKEY assina o DS de .com</div><i>↓</i><div class="n">.com: DS = digest da DNSKEY de exemplo.com</div><i>↓</i><div class="n">exemplo.com: DNSKEY verifica o <b>RRSIG</b></div><i>↓</i><div class="n">Registro A de www.exemplo.com <b>validado</b></div></div><small>Se um elo não confere, a validação falha.</small></figure><h2 id="assinatura-chave-e-digest-não-confundir">3.5. Assinatura, chave e digest: não confundir</h2>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">DNSKEY</td>
+<td style="text-align: left;">Publica chave pública da zona</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RRSIG</td>
+<td style="text-align: left;">Contém assinatura digital de um RRset</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DS</td>
+<td style="text-align: left;">Contém digest de uma DNSKEY e conecta a zona filha à zona pai</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NSEC/NSEC3</td>
+<td style="text-align: left;">Permitem provar autenticadamente a inexistência de nomes ou tipos</td>
+</tr>
+</tbody>
+</table></div>
+<p class="key"><strong>Atenção:</strong> DNSSEC não é um único algoritmo nem um único registro. É um conjunto de mecanismos e registros que trabalham em conjunto.</p>
+<h2 id="dnssec-doh-dot-e-dane">3.6. DNSSEC, DoH, DoT e DANE</h2>
+<ul>
+<li><strong>DNSSEC:</strong> valida origem e integridade dos dados DNS.</li>
+<li><strong>DoH (DNS over HTTPS):</strong> transporta consultas DNS dentro de HTTPS.</li>
+<li><strong>DoT (DNS over TLS):</strong> transporta consultas DNS por TLS.</li>
+<li><strong>DANE (DNS-Based Authentication of Named Entities):</strong> utiliza dados publicados no DNS, com segurança apoiada em DNSSEC, para associar informações de autenticação a serviços, como certificados TLS.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> um navegador pode enviar uma consulta DNS por DoH e, independentemente disso, o resolvedor pode validar a resposta com DNSSEC. São propriedades diferentes: proteção do canal de consulta e validação dos dados DNS.</p>
+<hr />
+</section><section id="email" class="dm"><h1 id="spf-dkim-e-dmarc-autenticação-e-política-para-correio-eletrônico">4. SPF, DKIM e DMARC — autenticação e política para correio eletrônico</h1>
+<h2 id="visão-conjunta">4.1. Visão conjunta</h2>
+<p>SPF, DKIM e DMARC são mecanismos complementares. O problema que procuram reduzir é o uso indevido de domínios em mensagens de e-mail, especialmente falsificação de remetente (<em>email spoofing</em>).</p>
+<ul>
+<li><strong>SPF:</strong> verifica se o servidor que enviou a mensagem está autorizado pelo domínio avaliado.</li>
+<li><strong>DKIM:</strong> verifica uma assinatura criptográfica associada à mensagem e ao domínio assinante.</li>
+<li><strong>DMARC:</strong> verifica se SPF ou DKIM passou e se o domínio autenticado está alinhado com o domínio visível no <code>From:</code>; também publica política e permite relatórios.</li>
+</ul>
+<p class="ex"><strong>Exemplo conjunto:</strong> uma empresa envia uma fatura por <code>financeiro@empresa.com.br</code>. O servidor receptor verifica se o IP remetente está autorizado pelo SPF, valida a assinatura DKIM e verifica a política DMARC de <code>empresa.com.br</code>. A combinação ajuda a identificar mensagens que tentam se passar pela empresa.</p>
+<p class="key"><strong>Limite comum aos três:</strong> eles autenticam domínios/infraestrutura de envio segundo regras específicas; não provam que o conteúdo é verdadeiro, que o remetente humano é quem afirma ser, nem que a mensagem está livre de malware ou phishing.</p>
+<hr />
+</section><section id="spf" class="sp"><h1 id="spf-sender-policy-framework">5. SPF — Sender Policy Framework</h1>
+<h2 id="conceito">5.1. Conceito</h2>
+<p><strong>SPF (Sender Policy Framework)</strong> é um mecanismo pelo qual o proprietário de um domínio publica, no DNS, uma política que identifica quais servidores estão autorizados a enviar e-mails usando aquele domínio em determinadas identidades SMTP.</p>
+<p>O servidor receptor consulta o registro SPF e compara o endereço IP do servidor que estabeleceu a conexão SMTP com a política publicada pelo domínio avaliado.</p>
+<p>O SPF é baseado em autorização de servidores remetentes; não utiliza uma assinatura criptográfica individual sobre o conteúdo da mensagem.</p>
+<p class="ex"><strong>Exemplo concreto:</strong> <code>empresa.com.br</code> utiliza seu próprio servidor de e-mail e um serviço terceirizado de envio de boletos. O administrador publica um registro SPF autorizando os dois serviços. Quando um desses servidores envia uma mensagem usando o domínio autorizado no <code>MAIL FROM</code>, o receptor verifica se o IP remetente corresponde à política.</p>
+<h2 id="onde-o-spf-atua-mail-from-e-heloehlo">5.2. Onde o SPF atua: MAIL FROM e HELO/EHLO</h2>
+<p>O SPF pode avaliar identidades relacionadas ao diálogo SMTP:</p>
+<ul>
+<li><strong>MAIL FROM:</strong> identidade do remetente do envelope SMTP, utilizada para tratamento de devoluções (<em>bounces</em>). É a identidade relevante para a avaliação SPF utilizada pelo DMARC.</li>
+<li><strong>HELO/EHLO:</strong> identificação apresentada pelo servidor remetente no início da sessão SMTP. O SPF também define avaliação para essa identidade.</li>
+</ul>
+<p>O domínio que aparece no campo visível <code>From:</code> da mensagem (RFC 5322) <strong><mark>não é automaticamente a identidade verificada pelo SPF</mark></strong>.</p>
+<p class="ex"><strong>Exemplo:</strong> uma mensagem mostra <code>From: diretoria@empresa.com.br</code>, mas utiliza <code>MAIL FROM:&lt;bounce@plataforma-disparo.net&gt;</code>. O SPF pode passar para <code>plataforma-disparo.net</code>; isso, isoladamente, não demonstra autorização para usar <code>empresa.com.br</code> no campo visível <code>From:</code>.</p>
+<p class="trap"><strong>Pegadinha muito frequente:</strong> <mark>SPF não valida diretamente o campo</mark> <code>From:</code> que o usuário vê. O DMARC foi concebido, entre outras razões, para relacionar a autenticação SPF/DKIM ao domínio desse campo.</p>
+<h2 id="registro-spf-e-mecanismos">5.3. Registro SPF e mecanismos</h2>
+<p>O registro SPF é publicado como registro TXT no DNS. Um exemplo didático:</p>
+<pre class="dns"><code>empresa.com.br. TXT &quot;v=spf1 ip4:203.0.113.10 include:_spf.provedor.net -all&quot;</code></pre>
+<p>Leitura simplificada:</p>
+<ul>
+<li><code>v=spf1</code>: identifica a versão SPF 1;</li>
+<li><code>ip4:203.0.113.10</code>: autoriza o endereço IPv4 indicado;</li>
+<li><code>include:_spf.provedor.net</code>: incorpora a política de outro domínio;</li>
+<li><code>-all</code>: indica falha para fontes não autorizadas pelos mecanismos anteriores.</li>
+</ul>
+<p>Mecanismos comuns:</p>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mecanismo</th>
+<th style="text-align: left;">Significado resumido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ip4:</code></td>
+<td style="text-align: left;">Autoriza endereço ou faixa IPv4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ip6:</code></td>
+<td style="text-align: left;">Autoriza endereço ou faixa IPv6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a</code></td>
+<td style="text-align: left;">Considera endereços associados ao registro A/AAAA do domínio avaliado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mx</code></td>
+<td style="text-align: left;">Considera os endereços dos servidores indicados pelos registros MX</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>include:</code></td>
+<td style="text-align: left;">Avalia a política SPF de outro domínio</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>exists:</code></td>
+<td style="text-align: left;">Verifica a existência de determinado nome DNS conforme a expansão definida</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>all</code></td>
+<td style="text-align: left;">Corresponde a qualquer fonte que ainda não tenha correspondido</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qualificadores comuns:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Qualificador</th>
+<th style="text-align: left;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>+</code></td>
+<td style="text-align: left;">Pass (padrão quando omitido)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: left;">Fail</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>~</code></td>
+<td style="text-align: left;">Softfail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>?</code></td>
+<td style="text-align: left;">Neutral</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resultados-spf">5.4. Resultados SPF</h2>
+<ul>
+<li><strong>Pass:</strong> a fonte corresponde à política de autorização.</li>
+<li><strong>Fail:</strong> a fonte não está autorizada, conforme a política.</li>
+<li><strong>Softfail:</strong> a fonte provavelmente não está autorizada, mas o domínio não declara uma falha definitiva.</li>
+<li><strong>Neutral:</strong> o domínio não afirma se a fonte está autorizada.</li>
+<li><strong>None:</strong> não foi encontrada política SPF aplicável.</li>
+<li><strong>Temperror:</strong> ocorreu erro temporário durante a avaliação.</li>
+<li><strong>Permerror:</strong> houve erro permanente na política, como sintaxe inválida ou limite excedido.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> com <code>-all</code>, um servidor não listado tende a receber resultado SPF Fail. Com <code>~all</code>, tende a receber Softfail.</p>
+<p class="trap"><strong>Pegadinha:</strong> Softfail não é sinônimo de Pass nem de Fail. A política expressa uma indicação menos definitiva, e o tratamento final da mensagem depende do receptor.</p>
+<h2 id="limitações-e-cuidados">5.5. Limitações e cuidados</h2>
+<ul>
+<li>SPF não assina o corpo nem os cabeçalhos da mensagem.</li>
+<li>SPF não impede que o campo visível <code>From:</code> seja falsificado.</li>
+<li>Encaminhamento de e-mail pode causar falha SPF: o servidor encaminhador passa a ser o IP observado pelo destinatário, e pode não estar autorizado no SPF do domínio original.</li>
+<li>O limite de consultas DNS durante a avaliação SPF é importante operacionalmente: a RFC 7208 <mark>estabelece limite de 10</mark> mecanismos/termos que provocam consultas DNS, com regras específicas para contagem e tratamento de erros.</li>
+<li>Registros SPF excessivamente complexos ou com muitos <code>include</code> podem produzir <code>Permerror</code>.</li>
+</ul>
+<p class="ex"><strong>Exemplo de encaminhamento:</strong> <code>usuario@empresa.com.br</code> envia mensagem a uma caixa que encaminha automaticamente para outro provedor. O servidor de encaminhamento retransmite a mensagem; o destinatário final observa o IP do encaminhador, que pode não estar autorizado pelo SPF de <code>empresa.com.br</code>.</p>
+<p class="key"><strong>Distinção:</strong> SPF é uma política DNS de autorização de fontes de envio; não é criptografia, assinatura digital ou mecanismo de confidencialidade.</p>
+<p class="ref"><strong>Referência teórica:</strong> RFC 7208 — <em>Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1</em>.</p>
+<hr />
+</section><section id="dkim" class="dk"><h1 id="dkim-domainkeys-identified-mail">6. DKIM — DomainKeys Identified Mail</h1>
+<h2 id="conceito-1">6.1. Conceito</h2>
+<p><strong>DKIM (DomainKeys Identified Mail)</strong> permite que um domínio associe uma assinatura criptográfica a uma mensagem de e-mail. O servidor remetente assina determinados cabeçalhos e partes do corpo da mensagem usando uma chave privada. O destinatário recupera a chave pública correspondente no DNS e verifica a assinatura.</p>
+<p>A validação indica que os elementos assinados não foram alterados de forma incompatível com a assinatura e que a assinatura foi produzida por alguém com acesso à chave privada correspondente ao domínio indicado.</p>
+<p class="ex"><strong>Exemplo concreto:</strong> o servidor de <code>empresa.com.br</code> assina uma mensagem com a chave privada DKIM. O receptor consulta o registro DNS correspondente ao seletor informado na assinatura, obtém a chave pública e verifica a assinatura. Se os dados assinados tiverem sido alterados, a validação falha.</p>
+<p class="ref"><strong>Referência teórica:</strong> RFC 6376 — <em>DomainKeys Identified Mail (DKIM) Signatures</em>, com atualizações relevantes, entre elas RFC 8301 e RFC 8463.</p>
+<h2 id="como-funciona">6.2. Como funciona</h2>
+<ol type="1">
+<li>O administrador gera um par de chaves criptográficas.</li>
+<li>A chave privada é instalada no sistema responsável por assinar as mensagens.</li>
+<li>A chave pública é publicada no DNS, associada a um <strong>seletor</strong>.</li>
+<li>O servidor remetente acrescenta um cabeçalho <code>DKIM-Signature</code>.</li>
+<li>O receptor identifica o domínio (<code>d=</code>) e o seletor (<code>s=</code>) indicados na assinatura.</li>
+<li>O receptor consulta o DNS para obter a chave pública.</li>
+<li>O receptor recalcula os hashes dos componentes assinados e verifica a assinatura digital.</li>
+</ol>
+<p>Exemplo simplificado de cabeçalho:</p>
+<pre class="text"><code>DKIM-Signature: v=1; a=rsa-sha256; d=empresa.com.br;
+ s=seletor2026; h=from:to:subject:date;
+ bh=...; b=...</code></pre>
+<p>Campos importantes:</p>
+<ul>
+<li><code>v=</code>: versão;</li>
+<li><code>a=</code>: algoritmo de assinatura;</li>
+<li><code>d=</code>: domínio assinante;</li>
+<li><code>s=</code>: seletor utilizado para localizar a chave no DNS;</li>
+<li><code>h=</code>: lista de cabeçalhos incluídos na assinatura;</li>
+<li><code>bh=</code>: hash do corpo (conforme a canonicalização e o escopo indicado);</li>
+<li><code>b=</code>: valor da assinatura digital.</li>
+</ul>
+<p>O nome DNS usado para localizar a chave segue, em termos gerais, a forma:</p>
+<pre class="dns"><code>seletor2026._domainkey.empresa.com.br</code></pre>
+<h2 id="o-que-dkim-comprova-e-o-que-não-comprova">6.3. O que DKIM comprova — e o que não comprova</h2>
+<p><strong>Pode comprovar:</strong> - que a assinatura corresponde à chave pública publicada para o domínio assinante; - que os componentes cobertos pela assinatura não foram alterados de forma incompatível; - que alguém com acesso à chave privada correspondente produziu a assinatura.</p>
+<p><strong>Não comprova, isoladamente:</strong> - que o endereço visível <code>From:</code> é legítimo ou pertence ao domínio assinante; - que o autor humano é quem afirma ser; - que o conteúdo é verdadeiro, seguro ou livre de phishing; - que todos os cabeçalhos da mensagem foram assinados; - que a mensagem não foi reenviada ou processada por um intermediário.</p>
+<p class="ex"><strong>Exemplo:</strong> uma plataforma terceirizada pode assinar uma mensagem com <code>d=plataforma.net</code>, embora o campo visível seja <code>From: atendimento@empresa.com.br</code>. A assinatura DKIM pode ser válida, mas isso não demonstra, por si só, alinhamento com <code>empresa.com.br</code>.</p>
+<h2 id="seletor-domínio-assinante-e-rotação-de-chaves">6.4. Seletor, domínio assinante e rotação de chaves</h2>
+<p>O <strong>seletor</strong> permite que um domínio mantenha diferentes chaves DKIM simultaneamente, por exemplo, para diferentes sistemas de envio ou para facilitar a rotação de chaves.</p>
+<p class="ex"><strong>Exemplo:</strong> o sistema de marketing utiliza <code>marketing._domainkey.empresa.com.br</code>, enquanto o sistema financeiro utiliza <code>financeiro._domainkey.empresa.com.br</code>. Cada um pode ter chave própria.</p>
+<p class="trap"><strong>Pegadinha:</strong> <mark>o seletor (<code>s=</code>) não é o domínio assinante</mark>. O domínio é indicado por <code>d=</code>; o seletor auxilia a localizar a chave pública no DNS.</p>
+<h2 id="dkim-e-alterações-durante-o-transporte">6.5. DKIM e alterações durante o transporte</h2>
+<p>A assinatura DKIM pode deixar de validar se um intermediário alterar componentes assinados da mensagem, por exemplo, modificando o corpo ou cabeçalhos cobertos pela assinatura. A canonicalização permite tolerar determinadas alterações de formatação, mas não torna a assinatura imune a qualquer transformação.</p>
+<p class="ex"><strong>Exemplo:</strong> um gateway acrescenta um aviso ao corpo da mensagem. Se a alteração modificar o conteúdo coberto pelo hash do corpo, a verificação DKIM poderá falhar.</p>
+<p class="trap"><strong>Pegadinha:</strong> DKIM não garante que a mensagem permaneça intacta em qualquer cenário. Sua validação depende do conteúdo efetivamente assinado e das regras de canonicalização.</p>
+<h2 id="dkim-versus-criptografia-de-e-mail">6.6. DKIM versus criptografia de e-mail</h2>
+<p>DKIM utiliza criptografia assimétrica para <strong>assinar</strong> a mensagem, <mark>não para ocultar seu conteúdo</mark>. A mensagem continua legível durante o transporte, salvo se outra tecnologia de criptografia for utilizada.</p>
+<ul>
+<li><strong>DKIM:</strong> assinatura/autenticidade de domínio e integridade dos componentes assinados.</li>
+<li><strong>S/MIME ou OpenPGP:</strong> podem fornecer assinatura e/ou criptografia ponta a ponta, conforme a utilização.</li>
+<li><strong>TLS entre servidores SMTP:</strong> protege o canal de transporte entre os servidores, mas não substitui a assinatura DKIM da mensagem.</li>
+</ul>
+<hr />
+</section><section id="dmarc" class="dm"><h1 id="dmarc-domain-based-message-authentication-reporting-and-conformance">7. DMARC — Domain-based Message Authentication, Reporting and Conformance</h1>
+<h2 id="conceito-2">7.1. Conceito</h2>
+<p><strong>DMARC</strong> é um mecanismo de autenticação, política e relatórios para e-mail. Ele permite ao proprietário de um domínio publicar instruções sobre como os receptores devem tratar mensagens que usam aquele domínio no campo visível <code>From:</code> e não passam nas verificações DMARC.</p>
+<p>DMARC utiliza os resultados de SPF e DKIM, mas acrescenta um requisito decisivo: <strong>alinhamento</strong> entre o domínio autenticado por SPF ou DKIM e o domínio do campo <code>From:</code> (domínio do autor, conforme RFC 5322).</p>
+<p>Em termos gerais, uma mensagem passa DMARC quando <mark>pelo menos um dos seguintes caminhos passa e está alinhado</mark>:</p>
+<ul>
+<li>SPF passa e o domínio SPF está alinhado com o domínio do <code>From:</code>;</li>
+<li>DKIM passa e o domínio <code>d=</code> da assinatura válida está alinhado com o domínio do <code>From:</code>.</li>
+</ul>
+<p class="ex"><strong>Exemplo concreto:</strong> uma mensagem apresenta <code>From: cobranca@empresa.com.br</code>. O SPF passa para <code>empresa.com.br</code> ou domínio alinhado, ou uma assinatura DKIM válida apresenta <code>d=empresa.com.br</code> ou domínio alinhado. Nesse caso, a mensagem pode passar DMARC. Se SPF e DKIM passarem apenas para domínios de terceiros sem alinhamento com <code>empresa.com.br</code>, DMARC pode falhar.</p>
+<p class="ref"><strong>Referências atuais:</strong> RFC 9989 (mecanismo DMARC); RFC 9990 (relatórios agregados); RFC 9991 (relatórios de falha). As três foram publicadas em 2026 e substituem a RFC 7489, que é a referência histórica amplamente encontrada em materiais antigos.</p>
+<h2 id="o-domínio-do-campo-from-e-o-alinhamento">7.2. O domínio do campo From e o alinhamento</h2>
+<p>O domínio do <strong>Author Domain</strong> é extraído do campo <code>From:</code> da mensagem, isto é, o endereço que normalmente aparece ao usuário como remetente.</p>
+<p>DMARC compara esse domínio com os domínios autenticados pelos mecanismos SPF e DKIM.</p>
+<p>Há dois modos de alinhamento:</p>
+<ul>
+<li><strong>Relaxed (relaxado):</strong> permite correspondência pelo mesmo domínio organizacional, ainda que os subdomínios sejam diferentes.</li>
+<li><strong>Strict (estrito):</strong> <mark>exige identidade exata</mark> entre os domínios comparados.</li>
+</ul>
+<p class="ex"><strong>Exemplo de alinhamento relaxado:</strong></p>
+<ul>
+<li><code>From:</code>: <code>usuario@empresa.com.br</code></li>
+<li>domínio DKIM (<code>d=</code>): <code>mail.empresa.com.br</code></li>
+</ul>
+<p>Se ambos forem considerados parte do mesmo domínio organizacional, o alinhamento relaxado pode ser satisfeito.</p>
+<p class="ex"><strong>Exemplo de alinhamento estrito:</strong> para o mesmo <code>From: usuario@empresa.com.br</code>, o domínio autenticado precisa ser exatamente <code>empresa.com.br</code>.</p>
+<p class="trap"><strong>Pegadinha:</strong> SPF Pass ou DKIM Pass, isoladamente, não garante DMARC Pass. É necessário que o domínio autenticado esteja alinhado com o domínio do <code>From:</code> em pelo menos um dos mecanismos.</p>
+<h2 id="políticas-dmarc">7.3. Políticas DMARC</h2>
+<p>O domínio publica sua política em um registro TXT no DNS, normalmente em:</p>
+<pre class="dns"><code>_dmarc.empresa.com.br</code></pre>
+<p>Exemplo didático:</p>
+<pre class="dns"><code>_dmarc.empresa.com.br. TXT &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@empresa.com.br&quot;</code></pre>
+<p>Diretivas comuns:</p>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Diretiva</th>
+<th style="text-align: left;">Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>v=DMARC1</code></td>
+<td style="text-align: left;">Identifica a versão do registro</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>p=</code></td>
+<td style="text-align: left;">Política solicitada para mensagens que falham DMARC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sp=</code></td>
+<td style="text-align: left;">Política para subdomínios, quando definida</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rua=</code></td>
+<td style="text-align: left;">Destino de relatórios agregados</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ruf=</code></td>
+<td style="text-align: left;">Destino de relatórios de falha, sujeito a suporte e às regras aplicáveis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>adkim=</code></td>
+<td style="text-align: left;">Modo de alinhamento DKIM (<code>r</code> relaxado ou <code>s</code> estrito)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>aspf=</code></td>
+<td style="text-align: left;">Modo de alinhamento SPF (<code>r</code> relaxado ou <code>s</code> estrito)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pct=</code></td>
+<td style="text-align: left;">Percentual de mensagens ao qual a política se aplica, conforme regras da especificação</td>
+</tr>
+</tbody>
+</table></div>
+<p>Políticas tradicionais mais cobradas:</p>
+<ul>
+<li><strong><code>p=none</code>:</strong> <mark>monitoramento; não solicita quarentena nem rejeição</mark> por política DMARC.</li>
+<li><strong><code>p=quarantine</code>:</strong> solicita que mensagens que falham DMARC sejam tratadas como suspeitas, por exemplo, direcionadas à quarentena ou spam.</li>
+<li><strong><code>p=reject</code>:</strong> solicita rejeição de mensagens que falham DMARC.</li>
+</ul>
+<p>A política publicada é uma instrução do domínio para o receptor. O tratamento efetivo depende da implementação e das circunstâncias do receptor, dentro das regras do protocolo.</p>
+<p class="ex"><strong>Exemplo:</strong> uma organização começa com <code>p=none</code> para observar fontes legítimas de envio e corrigir SPF/DKIM. Após validar todos os sistemas, passa a <code>p=quarantine</code> e, posteriormente, a <code>p=reject</code>.</p>
+<p class="trap"><strong>Pegadinha:</strong> <code>p=none</code> não significa que SPF/DKIM deixaram de ser verificados. Significa que o domínio não solicita quarentena/rejeição por falha DMARC; os resultados continuam úteis para monitoramento e relatórios.</p>
+<aside class="nv-box"><b>Complemento (não está no seu material): cuidado com <code>pct=</code>.</b> A RFC 9989 <mark>removeu a tag <code>pct=</code></mark> (além de <code>rf=</code> e <code>ri=</code>). Para testar uma política usa-se <code>t=y</code>; surgiram também <code>np=</code> (subdomínios inexistentes) e <code>psd=</code>. Bancas baseadas em material antigo ainda podem citar <code>pct=</code>. <a href="https://www.rfc-editor.org/rfc/rfc9989">Ver RFC 9989</a></aside><h2 id="relatórios-dmarc">7.4. Relatórios DMARC</h2>
+<p>DMARC prevê mecanismos de feedback aos proprietários dos domínios:</p>
+<ul>
+<li><strong>Relatórios agregados:</strong> apresentam estatísticas agrupadas sobre mensagens que alegam usar o domínio, resultados de autenticação e disposição aplicada. São úteis para identificar serviços legítimos não configurados e tentativas de falsificação.</li>
+<li><strong>Relatórios de falha:</strong> podem fornecer informações sobre mensagens individuais que falharam, conforme suporte do receptor e regras de privacidade aplicáveis.</li>
+</ul>
+<p>A família normativa atual separa esses assuntos:</p>
+<ul>
+<li>RFC 9989: mecanismo DMARC;</li>
+<li>RFC 9990: relatórios agregados;</li>
+<li>RFC 9991: relatórios de falha.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> os relatórios agregados mostram que milhares de mensagens usam <code>empresa.com.br</code>, mas uma parcela relevante vem de um serviço de marketing que não está alinhado. A equipe corrige a configuração antes de endurecer a política.</p>
+<p class="trap"><strong>Pegadinha:</strong> relatórios DMARC não são uma lista garantida de todas as mensagens recebidas no mundo. A geração e o envio dependem dos receptores participantes e das condições definidas nas especificações.</p>
+<h2 id="dmarc-não-é-um-mecanismo-independente-de-assinatura">7.5. DMARC não é um mecanismo independente de assinatura</h2>
+<p>DMARC não cria uma assinatura criptográfica própria para cada mensagem. Ele utiliza os resultados de SPF e DKIM e verifica o alinhamento com o domínio do <code>From:</code>.</p>
+<p class="ex"><strong>Exemplo:</strong> se SPF falha, mas DKIM passa e está alinhado, DMARC ainda pode passar. O inverso também é possível: DKIM falha, mas SPF passa e está alinhado.</p>
+<p class="trap"><strong>Pegadinha:</strong> <mark>DMARC não exige que SPF e DKIM passem simultaneamente</mark>. Basta que um dos mecanismos passe e esteja alinhado, segundo as regras aplicáveis.</p>
+<figure class="dg"><figcaption>Simulador: as condições do DMARC</figcaption><div class="sim"><fieldset><legend>SPF</legend><label><input type="checkbox" id="a" checked> SPF passou</label><label><input type="checkbox" id="b"> alinhado ao From:</label></fieldset><i>OU</i><fieldset><legend>DKIM</legend><label><input type="checkbox" id="c" checked> DKIM passou</label><label><input type="checkbox" id="d" checked> alinhado ao From:</label></fieldset></div><p class="f">(SPF passou <b>E</b> alinhado) <b>OU</b> (DKIM passou <b>E</b> alinhado)</p><label>Política publicada <select id="p"><option>none</option><option>quarantine</option><option>reject</option></select></label><output id="o"></output><small>A política só é pedida quando o DMARC falha.</small></figure><h2 id="o-que-dmarc-não-resolve">7.6. O que DMARC não resolve</h2>
+<p>DMARC reduz falsificação do domínio no campo visível <code>From:</code>, mas não:</p>
+<ul>
+<li>impede o comprometimento de uma conta legítima;</li>
+<li>impede que um atacante envie mensagens de um domínio próprio parecido com o legítimo;</li>
+<li>garante que o conteúdo seja confiável;</li>
+<li>substitui antispam, antivírus, sandbox ou análise de URLs;</li>
+<li>autentica a pessoa física que escreveu a mensagem;</li>
+<li>garante criptografia ou confidencialidade do e-mail.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> um invasor compromete a conta legítima de um funcionário e envia uma mensagem maliciosa. SPF, DKIM e DMARC podem passar normalmente, pois a infraestrutura e o domínio estão legitimamente autorizados.</p>
+<hr />
+</section><section id="comp" class=""><h1 id="comparação-integrada-spf-dkim-dmarc">8. Comparação integrada: SPF × DKIM × DMARC</h1>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Critério</th>
+<th style="text-align: left;">SPF</th>
+<th style="text-align: left;">DKIM</th>
+<th style="text-align: left;">DMARC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Natureza</td>
+<td style="text-align: left;">Política DNS de autorização de fontes</td>
+<td style="text-align: left;">Assinatura criptográfica da mensagem</td>
+<td style="text-align: left;">Política, alinhamento e relatórios</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Principal verificação</td>
+<td style="text-align: left;">IP do servidor remetente versus política do domínio</td>
+<td style="text-align: left;">Assinatura e integridade dos componentes assinados</td>
+<td style="text-align: left;">Resultado SPF/DKIM mais alinhamento com <code>From:</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Identidade central</td>
+<td style="text-align: left;">Domínio do <code>MAIL FROM</code> (para DMARC) e HELO/EHLO</td>
+<td style="text-align: left;">Domínio assinante <code>d=</code></td>
+<td style="text-align: left;">Domínio do <code>From:</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Usa DNS</td>
+<td style="text-align: left;">Sim</td>
+<td style="text-align: left;">Sim, para obter chave pública</td>
+<td style="text-align: left;">Sim, para obter política; depende também de SPF/DKIM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Criptografa o corpo?</td>
+<td style="text-align: left;">Não</td>
+<td style="text-align: left;">Não; assina, não cifra</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pode passar isoladamente e DMARC falhar?</td>
+<td style="text-align: left;">Sim, se não houver alinhamento</td>
+<td style="text-align: left;">Sim, se não houver alinhamento</td>
+<td style="text-align: left;">Não se DMARC efetivamente passou</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mitiga spoofing do <code>From:</code></td>
+<td style="text-align: left;">Indiretamente; não valida diretamente o <code>From:</code></td>
+<td style="text-align: left;">Indiretamente; depende do domínio assinante</td>
+<td style="text-align: left;">Diretamente, mediante alinhamento e política</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="matriz-de-resultados-ilustrativa">8.1. Matriz de resultados ilustrativa</h2>
+<p>Considere <code>From: usuario@empresa.com.br</code>.</p>
+<div class="tw"><table style="width:97%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Resultado SPF</th>
+<th style="text-align: left;">Alinhamento SPF</th>
+<th>Resultado DKIM</th>
+<th style="text-align: left;">Alinhamento DKIM</th>
+<th style="text-align: left;">Resultado DMARC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pass</td>
+<td style="text-align: left;">Sim</td>
+<td>Fail</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fail</td>
+<td style="text-align: left;">—</td>
+<td>Pass</td>
+<td style="text-align: left;">Sim</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pass</td>
+<td style="text-align: left;">Não</td>
+<td>Pass</td>
+<td style="text-align: left;">Não</td>
+<td style="text-align: left;">Fail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pass</td>
+<td style="text-align: left;">Sim</td>
+<td>Pass</td>
+<td style="text-align: left;">Sim</td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fail</td>
+<td style="text-align: left;">—</td>
+<td>Fail</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>—</code> significa que o alinhamento não é relevante quando o mecanismo correspondente falhou.</p>
+<p class="key"><strong>Ponto decisivo:</strong> DMARC passa se SPF ou DKIM passar com alinhamento. Não é necessário que ambos passem.</p>
+<hr />
+</section><section id="s9" class=""><h1 id="dnssec-e-autenticação-de-e-mail-relação-e-diferenças">9. DNSSEC e autenticação de e-mail: relação e diferenças</h1>
+<p>SPF, DKIM e DMARC publicam informações relevantes no DNS:</p>
+<ul>
+<li>SPF publica a política de autorização de servidores;</li>
+<li>DKIM publica chaves públicas para verificação de assinaturas;</li>
+<li>DMARC publica a política de tratamento e os destinos de relatórios.</li>
+</ul>
+<p>Como esses mecanismos dependem de informações obtidas via DNS, a integridade e a autenticidade das respostas DNS são relevantes. DNSSEC pode reduzir o risco de adulteração ou falsificação dessas respostas, desde que a zona e o caminho de validação estejam corretamente configurados.</p>
+<p class="ex"><strong>Exemplo:</strong> um receptor consulta a chave pública DKIM de <code>seletor._domainkey.empresa.com.br</code>. DNSSEC, quando validado, permite verificar a autenticidade e integridade dos dados DNS utilizados nessa consulta.</p>
+<p class="trap"><strong>Pegadinha:</strong> DNSSEC não substitui SPF, DKIM ou DMARC. DNSSEC protege a autenticidade dos dados DNS; os mecanismos de e-mail verificam autorização, assinatura e política relativas às mensagens.</p>
+<hr />
+</section><section id="pegadinhas" class=""><h1 id="pegadinhas-recorrentes-de-prova">10. Pegadinhas recorrentes de prova</h1>
+<ol type="1">
+<li><details class="pg"><summary>“IPsec opera na camada de aplicação.”</summary><p><b>Errado.</b> Atua na camada IP/rede.</p></details></li>
+<li><details class="pg"><summary>“AH cifra o conteúdo do pacote.”</summary><p><b>Errado.</b> AH oferece autenticação/integridade, não confidencialidade.</p></details></li>
+<li><details class="pg"><summary>“ESP sempre oferece confidencialidade, integridade e autenticação em qualquer configuração.”</summary><p><b>Errado.</b> Os serviços dependem da configuração e dos algoritmos.</p></details></li>
+<li><details class="pg"><summary>“IKE é o protocolo que transporta os dados da aplicação no túnel.”</summary><p><b>Errado.</b> IKE negocia parâmetros e associações; ESP/AH protegem o tráfego.</p></details></li>
+<li><details class="pg"><summary>“Uma SA IPsec é necessariamente bidirecional.”</summary><p><b>Errado.</b> Uma SA é unidirecional.</p></details></li>
+<li><details class="pg"><summary>“DNSSEC criptografa consultas e respostas DNS.”</summary><p><b>Errado.</b> Seu foco é autenticação da origem e integridade dos dados DNS.</p></details></li>
+<li><details class="pg"><summary>“DNSSEC garante que o endereço retornado seja seguro.”</summary><p><b>Errado.</b> Garante que os dados validados são autênticos e íntegros em relação à zona assinada.</p></details></li>
+<li><details class="pg"><summary>“DNSSEC e DoH são a mesma tecnologia.”</summary><p><b>Errado.</b> DNSSEC valida dados; DoH protege o transporte da consulta até o resolvedor por HTTPS.</p></details></li>
+<li><details class="pg"><summary>“SPF valida diretamente o campo visível From.”</summary><p><b>Errado.</b> SPF avalia identidades SMTP; DMARC relaciona SPF/DKIM ao domínio do <code>From:</code>.</p></details></li>
+<li><details class="pg"><summary>“SPF utiliza assinatura digital da mensagem.”</summary><p><b>Errado.</b> SPF é uma política DNS de autorização de fontes.</p></details></li>
+<li><details class="pg"><summary>“DKIM criptografa o conteúdo do e-mail.”</summary><p><b>Errado.</b> DKIM assina componentes da mensagem; não fornece confidencialidade.</p></details></li>
+<li><details class="pg"><summary>“DKIM Pass garante que o domínio do From está autenticado.”</summary><p><b>Errado.</b> O domínio assinante <code>d=</code> pode ser diferente; DMARC exige alinhamento.</p></details></li>
+<li><details class="pg"><summary>“DMARC é uma terceira assinatura digital.”</summary><p><b>Errado.</b> DMARC combina resultados SPF/DKIM, alinhamento, política e relatórios.</p></details></li>
+<li><details class="pg"><summary>“Para DMARC passar, SPF e DKIM precisam passar.”</summary><p><b>Errado.</b> Basta um deles passar e estar alinhado.</p></details></li>
+<li><details class="pg"><summary>“p=none desativa a autenticação.”</summary><p><b>Errado.</b> É uma política de monitoramento, não uma desativação dos mecanismos.</p></details></li>
+<li><details class="pg"><summary>“DMARC garante que a mensagem não seja phishing.”</summary><p><b>Errado.</b> Uma mensagem enviada por conta legítima comprometida pode passar.</p></details></li>
+<li><details class="pg"><summary>“SPF Pass sempre implica DMARC Pass.”</summary><p><b>Errado.</b> É necessário alinhamento com o domínio do <code>From:</code>.</p></details></li>
+<li><details class="pg"><summary>“Uma assinatura DKIM válida não pode falhar após encaminhamento.”</summary><p><b>Errado.</b> Alterações nos componentes assinados podem invalidá-la.</p></details></li>
+<li><details class="pg"><summary>“DNSSEC substitui SPF/DKIM/DMARC.”</summary><p><b>Errado.</b> Atua em outro objeto de proteção: os dados DNS.</p></details></li>
+<li><details class="pg"><summary>“Relatórios DMARC representam necessariamente todo o tráfego de e-mail da Internet.”</summary><p><b>Errado.</b> Dependem dos receptores que geram e enviam relatórios.</p></details></li>
+</ol>
+<hr />
+</section><section id="roteiro" class=""><h1 id="roteiro-mental-para-resolver-questões">11. Roteiro mental para resolver questões</h1>
+<p>Ao ler o enunciado, identifique primeiro <strong>o que está sendo protegido ou validado</strong>:</p>
+<ul>
+<li>Se o foco é <strong>pacote IP, VPN, AH, ESP, SA, IKE</strong>, pense em <strong>IPsec</strong>.</li>
+<li>Se o foco é <strong>resposta DNS, assinatura de zona, DNSKEY, DS, RRSIG, NSEC</strong>, pense em <strong>DNSSEC</strong>.</li>
+<li>Se o foco é <strong>IP do servidor autorizado a enviar, registro TXT <code>v=spf1</code>, MAIL FROM</strong>, pense em <strong>SPF</strong>.</li>
+<li>Se o foco é <strong>assinatura digital no cabeçalho, seletor, <code>d=</code>, chave pública no DNS</strong>, pense em <strong>DKIM</strong>.</li>
+<li>Se o foco é <strong>domínio visível no From, alinhamento, <code>p=none</code>, <code>quarantine</code>, <code>reject</code>, relatórios</strong>, pense em <strong>DMARC</strong>.</li>
+</ul>
+<p>Em seguida, verifique se a questão está confundindo:</p>
+<ol type="1">
+<li>autenticação com confidencialidade;</li>
+<li>integridade com veracidade do conteúdo;</li>
+<li>domínio do envelope SMTP com domínio visível no <code>From:</code>;</li>
+<li>autenticação SPF/DKIM com alinhamento DMARC;</li>
+<li>proteção dos dados DNS com proteção do canal de transporte DNS.</li>
+</ol>
+<hr />
+<figure class="dg"><figcaption>Roteiro: a palavra do enunciado indica o protocolo</figcaption><div class="map rt"><a class="ip" href="#ipsec"><b>IPsec</b>AH, ESP, SA, IKE, VPN</a><a class="dn" href="#dnssec"><b>DNSSEC</b>DNSKEY, DS, RRSIG, NSEC</a><a class="sp" href="#spf"><b>SPF</b>v=spf1, MAIL FROM, IP</a><a class="dk" href="#dkim"><b>DKIM</b>seletor, d=, chave pública</a><a class="dm" href="#dmarc"><b>DMARC</b>From:, p=, alinhamento, rua</a></div><small></small></figure></section><section id="s12" class=""><h1 id="referências-normativas-e-teóricas">12. Referências normativas e teóricas</h1>
+<p>As RFCs são documentos técnicos publicados no âmbito do IETF. São as referências primárias para definições, arquitetura, formatos e comportamento dos protocolos.</p>
+<h2 id="ipsec">IPsec</h2>
+<ul>
+<li><strong>RFC 4301</strong> — <em>Security Architecture for the Internet Protocol</em>. Arquitetura IPsec, serviços de segurança, SPD, SAD, SAs e processamento de tráfego.<br />
+https://www.rfc-editor.org/rfc/rfc4301</li>
+<li><strong>RFC 4302</strong> — <em>IP Authentication Header</em>. Especificação do AH.<br />
+https://www.rfc-editor.org/rfc/rfc4302</li>
+<li><strong>RFC 4303</strong> — <em>IP Encapsulating Security Payload (ESP)</em>. Especificação do ESP.<br />
+https://www.rfc-editor.org/rfc/rfc4303</li>
+<li><strong>RFC 7296</strong> — <em>Internet Key Exchange Protocol Version 2 (IKEv2)</em>. Negociação e gerenciamento de associações de segurança.<br />
+https://www.rfc-editor.org/rfc/rfc7296</li>
+</ul>
+<h2 id="dnssec">DNSSEC</h2>
+<ul>
+<li><strong>RFC 4033</strong> — <em>DNS Security Introduction and Requirements</em>. Introdução, objetivos e requisitos.<br />
+https://www.rfc-editor.org/rfc/rfc4033</li>
+<li><strong>RFC 4034</strong> — <em>Resource Records for the DNS Security Extensions</em>. Registros DNSSEC, como DNSKEY, RRSIG e DS.<br />
+https://www.rfc-editor.org/rfc/rfc4034</li>
+<li><strong>RFC 4035</strong> — <em>Protocol Modifications for the DNS Security Extensions</em>. Procedimentos de validação e operação.<br />
+https://www.rfc-editor.org/rfc/rfc4035</li>
+<li><strong>RFC 9364</strong> — <em>DNS Security Extensions (DNSSEC)</em>. Documento de boas práticas que consolida referências atuais da tecnologia.<br />
+https://www.rfc-editor.org/rfc/rfc9364</li>
+</ul>
+<h2 id="spf">SPF</h2>
+<ul>
+<li><strong>RFC 7208</strong> — <em>Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1</em>. Referência central para mecanismos, qualificadores e resultados SPF.<br />
+https://www.rfc-editor.org/rfc/rfc7208</li>
+</ul>
+<h2 id="dkim">DKIM</h2>
+<ul>
+<li><strong>RFC 6376</strong> — <em>DomainKeys Identified Mail (DKIM) Signatures</em>. Especificação central de DKIM.<br />
+https://www.rfc-editor.org/rfc/rfc6376</li>
+<li><strong>RFC 8301</strong> — <em>Cryptographic Algorithm and Key Usage Update to DKIM</em>. Atualizações de algoritmos e uso de chaves.<br />
+https://www.rfc-editor.org/rfc/rfc8301</li>
+<li><strong>RFC 8463</strong> — <em>A New Cryptographic Signature Method for DKIM</em>. Método de assinatura Ed25519-SHA256 para DKIM.<br />
+https://www.rfc-editor.org/rfc/rfc8463</li>
+</ul>
+<h2 id="dmarc">DMARC</h2>
+<ul>
+<li><strong>RFC 9989</strong> — <em>Domain-Based Message Authentication, Reporting, and Conformance (DMARC)</em>. Especificação atual do mecanismo DMARC.<br />
+https://www.rfc-editor.org/rfc/rfc9989</li>
+<li><strong>RFC 9990</strong> — <em>Domain-Based Message Authentication, Reporting, and Conformance (DMARC) Aggregate Reporting</em>. Relatórios agregados.<br />
+https://www.rfc-editor.org/rfc/rfc9990</li>
+<li><strong>RFC 9991</strong> — <em>Domain-Based Message Authentication, Reporting, and Conformance (DMARC) Failure Reporting</em>. Relatórios de falha.<br />
+https://www.rfc-editor.org/rfc/rfc9991</li>
+<li><strong>RFC 7489</strong> — <em>Domain-based Message Authentication, Reporting, and Conformance (DMARC)</em>. Referência histórica, substituída pelas RFCs 9989, 9990 e 9991 em 2026.<br />
+https://www.rfc-editor.org/rfc/rfc7489</li>
+</ul>
+<hr />
+</section><section id="sintese" class=""><h1 id="síntese-final">13. Síntese final</h1>
+<ul>
+<li><strong>IPsec</strong> protege pacotes IP. AH autentica e protege integridade sem cifrar; ESP pode fornecer confidencialidade e integridade/autenticação. IKE negocia as associações de segurança.</li>
+<li><strong>DNSSEC</strong> permite validar origem e integridade dos dados DNS por assinaturas e cadeia de confiança. Não fornece confidencialidade das consultas.</li>
+<li><strong>SPF</strong> autoriza servidores remetentes por política DNS e avalia identidades SMTP; não autentica diretamente o <code>From:</code> visível.</li>
+<li><strong>DKIM</strong> valida assinatura criptográfica associada a um domínio e a componentes da mensagem; não cifra o e-mail.</li>
+<li><strong>DMARC</strong> combina SPF/DKIM com alinhamento ao domínio do <code>From:</code>, política de tratamento e relatórios. Para passar, basta SPF ou DKIM passar com alinhamento.</li>
+</ul>
+<p>Se uma questão misturar os cinco mecanismos, a pergunta mais eficiente é: <strong>o mecanismo está protegendo pacotes IP, dados DNS, autorizando um servidor remetente, validando uma assinatura de mensagem ou aplicando uma política alinhada ao From?</strong></p>
+</section></main><script>
+const $=i=>document.getElementById(i);
+function u(){const s=$('a').checked&&$('b').checked,k=$('c').checked&&$('d').checked,ok=s||k;
+$('b').disabled=!$('a').checked;$('d').disabled=!$('c').checked;
+const F=document.querySelectorAll('.sim fieldset');F[0].classList.toggle('ok',s);F[1].classList.toggle('ok',k);
+const P={none:'só monitoramento, sem pedir quarentena ou rejeição',quarantine:'o domínio pede tratamento como suspeita (quarentena/spam)',reject:'o domínio pede rejeição'};
+$('o').textContent=ok?'✅ DMARC PASS, via '+(s&&k?'SPF e DKIM':s?'SPF':'DKIM'):'❌ DMARC FAIL: '+P[$('p').value];
+$('o').style.borderColor=ok?'var(--dn)':'var(--dm)'}
+document.querySelector('.sim').parentNode.addEventListener('change',u);u();
+$('rv').onclick=e=>{const r=document.body.classList.toggle('rev');e.target.textContent=r?'Ver conteúdo completo':'Modo revisão'};
+$('pgb').onclick=()=>{const d=[...document.querySelectorAll('.pg')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o)};</script></body></html>

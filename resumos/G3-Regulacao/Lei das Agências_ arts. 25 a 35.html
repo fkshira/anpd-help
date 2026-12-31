@@ -1,0 +1,719 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lei das Agências: arts. 25 a 35</title>
+<meta name="claude:search" content="Guia de estudo da Lei 13.848/2019, arts. 25 a 35, sobre interações das agências reguladoras. Tem resumos, grifos, diagramas, simuladores de condições e checklist de revisão.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap"><style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#172733;--mut:#566975;--line:#d5dee4;--c0:#34495e;--c1:#08697a;--c2:#6247a8;--c3:#2e7044;--c4:#94600b;--f:#cfe8ff;--d:#ffe39a;--v:#ffd0cc;--t:#e5d7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a21;--card:#17242d;--ink:#e4edf2;--mut:#9db0bc;--line:#304350;--c0:#a9bfd4;--c1:#5cc5d4;--c2:#b7a0f5;--c3:#7ecb95;--c4:#e8b45a;--f:#17466b;--d:#66500c;--v:#722d2a;--t:#48347a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a21;--card:#17242d;--ink:#e4edf2;--mut:#9db0bc;--line:#304350;--c0:#a9bfd4;--c1:#5cc5d4;--c2:#b7a0f5;--c3:#7ecb95;--c4:#e8b45a;--f:#17466b;--d:#66500c;--v:#722d2a;--t:#48347a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3,nav,figure,.hub,button,table{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.3}
+.c0{--a:var(--c0)}.c1{--a:var(--c1)}.c2{--a:var(--c2)}.c3{--a:var(--c3)}.c4{--a:var(--c4)}
+main,header{max-width:820px;margin:auto;padding:16px}header h1{font-size:2.1rem;margin:24px 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px;font-size:.85rem}
+nav a,nav button{white-space:nowrap;color:var(--ink);background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;text-decoration:none;cursor:pointer}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.hub a{display:flex;flex-direction:column;padding:14px;background:var(--card);border-top:6px solid var(--a);color:var(--ink);text-decoration:none;border-radius:4px}.hub em{color:var(--a);font-style:normal;font-weight:700}.hub span{color:var(--mut);font-size:.85rem}
+.core{grid-column:1/-1;text-align:center;padding:12px;background:var(--ink);color:var(--bg);border-radius:40px;font-weight:700}
+main>h1{color:var(--a);margin:48px 0 12px;font-size:1.5rem;border-bottom:4px solid var(--a);padding-bottom:8px}h1 small{display:block;font-size:.85rem}
+section{background:var(--card);border-left:4px solid var(--a);padding:4px 18px;margin:14px 0;border-radius:3px}h2{font-size:1.25rem;color:var(--a)}
+mark{color:inherit;padding:0 3px;border-radius:3px}.f{background:var(--f)}.d{background:var(--d)}.v{background:var(--v)}.t{background:var(--t);font-weight:700}
+blockquote{margin:16px 0;padding:2px 14px;border:2px dashed var(--a);border-radius:8px}.trap{border-color:#c4453a}
+.ex{border-left:3px solid var(--line);padding-left:12px;color:var(--mut)}body.short .ex{display:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--a)}
+pre{overflow-x:auto;font-size:.75rem;line-height:1.5;border:1px solid var(--line);padding:12px;border-radius:6px}
+figure{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:10px;text-align:center}figcaption{font-weight:700;font-size:1.05rem;margin-bottom:10px}
+.node{border:2px solid var(--a);border-radius:8px;padding:10px}.node b,.node span{display:block}.node span{font-size:.85rem;color:var(--mut)}.q{border-radius:40px}
+.arrow{font-size:.8rem;padding:6px}.arrow::after{content:"▼";display:block;color:var(--a)}.fork{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gate label{display:flex;gap:10px;text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}input{accent-color:var(--a);width:18px;height:18px;flex:none;margin-top:3px}
+output{display:block;margin-top:12px;padding:10px;border-radius:8px;background:var(--v);font-weight:700}output.ok{background:var(--f)}
+.task-list{list-style:none;padding:0}.task-list li{margin:8px 0}.task-list input{margin-right:8px;vertical-align:middle}progress{width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c1)}
+@media(max-width:600px){table,tbody,tr,td{display:block}thead{display:none}tr{border:2px solid var(--line);border-radius:8px;margin:10px 0}td{border:0;border-bottom:1px solid var(--line)}td::before{content:attr(data-l);display:block;font-weight:700;color:var(--a);font-size:.75rem}.fork{grid-template-columns:1fr}section{padding:2px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body>
+<nav aria-label="Seções"><a href="#top">Início</a><a class="c1" href="#c1">Concorrência</a><a href="#c2">Agências</a><a href="#c3">Consumidor e ambiente</a><a href="#c4">Federativo</a><a href="#rev">Revisão</a><a href="#s22">Checklist</a><button id="ex">Ocultar exemplos</button></nav>
+<header id="top"><h1>Com quem a agência reguladora se articula</h1><p>Lei nº 13.848/2019, arts. 25 a 35. O eixo é a coordenação: a agência não atua isoladamente.</p>
+<div class="hub"><div class="core">Agência reguladora</div><a class="c1" href="#c1"><em>arts. 25–28</em><b>Concorrência</b><span>cooperação e fluxo de informações</span></a><a class="c2" href="#c2"><em>arts. 29–30</em><b>Outras agências</b><span>ato conjunto e comitês</span></a><a class="c3" href="#c3"><em>arts. 31–33</em><b>Consumidor e ambiente</b><span>articulação e TAC</span></a><a class="c4" href="#c4"><em>arts. 34–35</em><b>Estados, DF e Municípios</b><span>execução descentralizada</span></a></div>
+<p><mark class="d">dever</mark> <mark class="f">faculdade</mark> <mark class="v">vedação</mark> <mark class="t">prazo</mark> Os grifos marcam as palavras; leia sempre a frase inteira, inclusive negações.</p></header>
+<main><section id="s1" class="c0"><h2 id="visão-geral-quatro-frentes-de-interação">1. Visão geral: quatro frentes de interação</h2>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Frente</th>
+<th>Dispositivos</th>
+<th>Ideia central</th>
+<th>Instrumentos / resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agência reguladora × defesa da concorrência</td>
+<td>25–28</td>
+<td>A agência acompanha o setor; os órgãos concorrenciais aplicam a legislação antitruste</td>
+<td>Cooperação, troca de informações, parecer técnico, comunicação de indícios e notificação de decisões</td>
+</tr>
+<tr class="even">
+<td>Agência reguladora × outras agências</td>
+<td>29–30</td>
+<td>Coordenar regulações que incidem sobre os mesmos agentes ou setores</td>
+<td>Atos normativos conjuntos e comitês</td>
+</tr>
+<tr class="odd">
+<td>Agência reguladora × consumidor e meio ambiente</td>
+<td>31–33</td>
+<td>Integrar a regulação setorial à proteção do usuário/consumidor e ambiental</td>
+<td>Articulação, convênios, acordos de cooperação e TAC</td>
+</tr>
+<tr class="even">
+<td>Agência federal × regulação estadual, distrital e municipal</td>
+<td>34–35</td>
+<td>Permitir execução descentralizada de certas atividades, preservando a direção federal</td>
+<td>Acordo de cooperação, delegação/descentralização operacional e eventual repasse de receita</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Atenção à estrutura:</strong> os arts. 25 a 35 não tratam apenas de “troca de informações”. Há:</p><ul><li><strong>cooperação informacional</strong> (arts. 25–28 e 30);</li><li><strong>coordenação normativa</strong> (art. 29);</li><li><strong>articulação protetiva</strong> (arts. 31 e 33);</li><li><strong>instrumento consensual de adequação de conduta</strong> (art. 32);</li><li><strong>descentralização de execução de atividades</strong> (arts. 34 e 35).</li></ul>
+
+</section><h1 id="c1" class="c1"><small>Capítulo III</small>Interação entre agências reguladoras e órgãos de defesa da concorrência (arts. 25–28)</h1>
+<section id="s2" class="c1"><h2 id="premissa-regulação-setorial-e-defesa-da-concorrência-são-funções-complementares">2. Premissa: regulação setorial e defesa da concorrência são funções complementares</h2>
+<p>O art. 25 determina <strong>estreita cooperação</strong>, com preferência pela <strong>troca de experiências</strong>, para promover a concorrência e tornar eficaz a aplicação da legislação concorrencial nos mercados regulados.</p>
+<p>A regulação setorial e a defesa da concorrência não se confundem:</p>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Regulação setorial</th>
+<th>Defesa da concorrência</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Disciplina tecnicamente um setor (por exemplo, telecomunicações, energia ou transportes)</td>
+<td>Protege a ordem econômica contra condutas e estruturas anticoncorrenciais</td>
+</tr>
+<tr class="even">
+<td>Pode estabelecer padrões, tarifas, condições de acesso, qualidade e obrigações setoriais, conforme a lei de regência</td>
+<td>Apura infrações à ordem econômica e analisa atos de concentração</td>
+</tr>
+<tr class="odd">
+<td>Acompanha o funcionamento e as particularidades do setor</td>
+<td>Aplica a legislação antitruste, inclusive nos setores regulados</td>
+</tr>
+</tbody>
+</table></div>
+<p class="ex"><strong>Exemplo:</strong> em um setor com poucas empresas, a agência conhece a estrutura técnica da rede e acompanha as práticas dos operadores. Já a autoridade concorrencial examina se uma fusão entre empresas pode prejudicar a concorrência ou se determinada conduta configura infração antitruste.</p>
+<p><strong>Racional:</strong> uma autoridade possui conhecimento regulatório especializado; a outra detém a competência legal para aplicar a legislação de defesa da concorrência. A cooperação combina essas capacidades sem confundir suas atribuições.</p>
+</section><section id="s3" class="c1"><h2 id="quem-faz-o-quê-divisão-de-responsabilidades-art.-26">3. Quem faz o quê? — divisão de responsabilidades (art. 26)</h2>
+<h3 id="papel-da-agência-reguladora-monitorar-e-acompanhar">3.1. Papel da agência reguladora — monitorar e acompanhar</h3>
+<p>Incumbe à agência, no exercício de suas atribuições:</p><ul><li>monitorar e acompanhar as <strong>práticas de mercado</strong> dos agentes do setor regulado;</li><li>auxiliar os órgãos de defesa da concorrência na observância da legislação concorrencial.</li></ul>
+<p>A agência funciona, nesse ponto, como uma fonte qualificada de conhecimento e acompanhamento do setor. Isso não significa que ela passe a exercer a competência antitruste atribuída aos órgãos de defesa da concorrência.</p>
+<h3 id="papel-dos-órgãos-de-defesa-da-concorrência-aplicar-a-legislação">3.2. Papel dos órgãos de defesa da concorrência — aplicar a legislação</h3>
+<p>O art. 26, § 1º, atribui aos órgãos de defesa da concorrência a responsabilidade pela aplicação da legislação concorrencial nos setores regulados. Compete-lhes:</p><ol><li>analisar <strong>atos de concentração</strong>; e</li><li>instaurar e instruir processos administrativos para apurar <strong>infrações contra a ordem econômica</strong>.</li></ol>
+<p>Em termos de prova, a divisão é decisiva:</p>
+<ul>
+<li><strong>Agência:</strong> monitora e acompanha o mercado regulado; fornece conhecimento técnico e comunica fatos relevantes.</li>
+<li><strong>Órgão concorrencial:</strong> aplica a legislação antitruste, analisa concentrações e conduz a apuração de infrações.</li>
+</ul>
+<blockquote class="trap">
+<p><strong>Pegadinha:</strong> o fato de um mercado ser regulado não retira, por si só, a competência dos órgãos de defesa da concorrência para aplicar a legislação antitruste. A competência concorrencial permanece com esses órgãos.</p>
+</blockquote>
+<h3 id="parecer-técnico-da-agência-apoio-não-transferência-de-competência-art.-26-2º">3.3. Parecer técnico da agência — apoio, não transferência de competência (art. 26, § 2º)</h3>
+<p>Os órgãos de defesa da concorrência <strong><mark class="f">poderão</mark> solicitar</strong> às agências pareceres técnicos relativos aos respectivos setores de atuação.</p>
+<p>Esses pareceres:</p><ul><li>subsidiam a análise de atos de concentração;</li><li>subsidiam a instrução de processos administrativos;</li><li>não substituem a decisão do órgão concorrencial;</li><li>não transferem à agência a competência para julgar a questão concorrencial.</li></ul>
+<p class="ex"><strong>Exemplo:</strong> ao analisar a aquisição de uma operadora por outra, a autoridade concorrencial pode solicitar à agência informações e avaliação técnica sobre espectro, infraestrutura, barreiras de entrada, capacidade de rede ou regras de compartilhamento.</p>
+<p><strong>Palavra-chave:</strong> <em>subsídio técnico</em>. O parecer ajuda a decidir; não é, pelo texto do dispositivo, a decisão antitruste.</p>
+</section><section id="s4" class="c1"><h2 id="fluxo-de-comunicação-agência-identifica-autoridade-concorrencial-atua-art.-27">4. Fluxo de comunicação: agência identifica; autoridade concorrencial atua (art. 27)</h2>
+<p>Quando a agência, no exercício de suas atribuições, toma conhecimento de fato que <strong>possa configurar infração à ordem econômica</strong>, <mark class="d">deverá</mark>:</p>
+<ol type="1">
+<li>comunicar o fato aos órgãos de defesa da concorrência;</li>
+<li>fazê-lo <strong><mark class="t">imediatamente</mark></strong>;</li>
+<li>permitir que esses órgãos adotem as providências cabíveis.</li>
+</ol>
+<h3 id="atenção-ao-alcance-do-dever">Atenção ao alcance do dever</h3>
+<ul>
+<li>O gatilho é o conhecimento de <strong>fato que possa configurar</strong> infração — não é necessário que a agência já tenha concluído definitivamente que houve infração.</li>
+<li>A comunicação é obrigatória: a lei usa <strong>“<mark class="d">deverá</mark>”</strong>.</li>
+<li>O destinatário é o órgão de defesa da concorrência.</li>
+<li>A agência comunica; a apuração e as providências concorrenciais cabem à autoridade competente.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> a agência percebe indícios de que empresas do setor combinaram propostas ou dividiram mercados. Mesmo que ainda não tenha prova conclusiva de cartel, <mark class="d">deve</mark> comunicar <mark class="t">imediatamente</mark> o fato à autoridade concorrencial.</p>
+</section><section id="s5" class="c1"><h2 id="fluxo-inverso-cade-informa-a-agência-sobre-suas-decisões-art.-28">5. Fluxo inverso: Cade informa a agência sobre suas decisões (art. 28)</h2>
+<p>O art. 28 disciplina a comunicação no sentido inverso. O <strong>Cade</strong> notificará a agência reguladora:</p>
+<ul>
+<li>do teor da decisão sobre <strong>condutas potencialmente anticompetitivas</strong> cometidas no exercício das atividades reguladas; e</li>
+<li>das decisões relativas a <strong>atos de concentração</strong> julgados pelo Cade.</li>
+</ul>
+<p><strong>Prazo:</strong> no máximo <strong><mark class="t">48 horas</mark> após a publicação do respectivo acórdão</strong>.</p>
+<p>A comunicação serve para que a agência avalie e adote as providências legais que estejam dentro de sua competência regulatória.</p>
+<h3 id="não-confundir-os-arts.-27-e-28">Não confundir os arts. 27 e 28</h3>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Art. 27</th>
+<th>Art. 28</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agência → órgão de defesa da concorrência</td>
+<td>Cade → agência reguladora</td>
+</tr>
+<tr class="even">
+<td>Agência toma conhecimento de fato que possa configurar infração</td>
+<td>Cade profere decisão sobre conduta potencialmente anticompetitiva ou ato de concentração</td>
+</tr>
+<tr class="odd">
+<td>Comunicação <strong>imediata</strong></td>
+<td>Notificação em até <strong><mark class="t">48 horas</mark> após a publicação do acórdão</strong></td>
+</tr>
+<tr class="even">
+<td>Permite à autoridade concorrencial adotar providências</td>
+<td>Permite à agência adotar providências legais no âmbito de sua competência</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ponto de atenção:</strong> o prazo de <mark class="t">48 horas</mark> não é contado da sessão de julgamento nem, segundo o texto, da mera ciência informal: o marco indicado é a <strong>publicação do acórdão</strong>.</p>
+
+<figure><figcaption>Os dois fluxos da concorrência</figcaption><div class="node "><b>Agência reguladora</b><span>toma conhecimento de possível infração</span></div><div class="arrow"><span>art. 27: comunica imediatamente</span></div><div class="node "><b>Órgãos de defesa da concorrência</b><span>apuram e adotam providências</span></div><div class="arrow"><span>o Cade julga e publica o acórdão</span></div><div class="node "><b>Cade</b><span>notifica em até 48h (art. 28)</span></div><div class="arrow"><span>volta à origem</span></div><div class="node "><b>Agência reguladora</b><span>avalia providências regulatórias</span></div></figure></section><h1 id="c2" class="c2"><small>Capítulo IV</small>Articulação entre agências reguladoras (arts. 29–30)</h1>
+<section id="s6" class="c2"><h2 id="problema-que-a-lei-procura-resolver-sobreposição-de-regulações">6. Problema que a lei procura resolver: sobreposição de regulações</h2>
+<p>Um mesmo agente econômico pode estar sujeito a mais de uma regulação setorial. Isso ocorre, por exemplo, em atividades que combinam infraestrutura, transporte, energia, comunicações ou serviços submetidos a diferentes regimes regulatórios.</p>
+<p>A lei oferece dois mecanismos distintos:</p><ul><li><strong>ato normativo conjunto</strong>: coordena a produção de regras;</li><li><strong>comitê</strong>: facilita intercâmbio, alinhamento e consulta recíproca.</li></ul>
+</section><section id="s7" class="c2"><h2 id="atos-normativos-conjuntos-art.-29">7. Atos normativos conjuntos (art. 29)</h2>
+<p>Duas ou mais agências <strong><mark class="f">poderão</mark></strong> editar atos normativos conjuntos quando a matéria envolver agentes econômicos sujeitos a mais de uma regulação setorial.</p>
+<h3 id="requisitos-e-procedimento">7.1. Requisitos e procedimento</h3>
+<p>O ato conjunto:</p><ol><li><mark class="d">deve</mark> tratar de matéria que envolva agentes sujeitos a mais de uma regulação setorial;</li><li><mark class="d">deve</mark> ser aprovado pelo conselho diretor ou pela diretoria colegiada <strong>de cada agência envolvida</strong>;</li><li><mark class="d">deve</mark> seguir, em cada agência, procedimento idêntico ao de aprovação de ato normativo isolado;</li><li><mark class="d">deve</mark> observar as regras de competência normativa do regimento interno de cada agência.</li></ol>
+<p><strong>Consequência prática:</strong> não basta que uma agência aprove o texto em nome de todas. Cada agência participante precisa aprová-lo segundo seu próprio procedimento interno.</p>
+<h3 id="conteúdo-obrigatório-do-ato-conjunto">7.2. Conteúdo obrigatório do ato conjunto</h3>
+<p>O ato normativo conjunto <mark class="d">deverá</mark> conter:</p>
+<ul>
+<li>regras sobre a <strong>fiscalização de sua execução</strong>; e</li>
+<li>mecanismos de <strong>solução de controvérsias</strong> decorrentes de sua aplicação.</li>
+</ul>
+<p>A lei admite que a solução de controvérsias ocorra por:</p><ul><li><strong>mediação</strong>, nos termos da Lei nº 13.140/2015; ou</li><li><strong>arbitragem por comissão integrada</strong>, entre outros, por representantes de todas as agências envolvidas.</li></ul>
+<blockquote class="trap">
+<p><strong>Pegadinha:</strong> a lei não diz que todo ato conjunto necessariamente terá de resolver conflitos por arbitragem. Ela exige mecanismos de solução de controvérsias e admite mediação ou arbitragem por comissão integrada como possibilidades.</p>
+</blockquote>
+<h3 id="exemplo-para-fixação">7.3. Exemplo para fixação</h3>
+<p>Imagine uma atividade econômica sujeita simultaneamente à regulação de duas agências. Uma regra sobre determinado procedimento operacional afeta obrigações fiscalizadas por ambas. Em vez de editar regras incompatíveis ou duplicadas, as agências podem produzir um ato conjunto.</p>
+<p>Esse ato <mark class="d">deve</mark> antecipar duas perguntas:</p><ul><li><strong>Quem fiscaliza o cumprimento e como?</strong> - <strong>Como será resolvida uma divergência sobre a aplicação da regra?</strong></li></ul>
+<p>O dispositivo busca evitar lacunas, comandos contraditórios e disputas institucionais posteriores.</p>
+</section><section id="s8" class="c2"><h2 id="comitês-de-intercâmbio-art.-30">8. Comitês de intercâmbio (art. 30)</h2>
+<p>As agências <strong><mark class="f">poderão</mark> constituir comitês</strong> para intercambiar experiências e informações:</p><ul><li>entre si; ou</li><li>com órgãos integrantes do Sistema Brasileiro de Defesa da Concorrência (SBDC).</li></ul>
+<h3 id="finalidades-dos-comitês">Finalidades dos comitês</h3>
+<ol type="1">
+<li>estabelecer orientações e procedimentos comuns para o exercício da regulação;</li>
+<li>permitir consulta recíproca quando da edição de normas que impliquem mudanças nas condições dos setores regulados.</li>
+</ol>
+<h3 id="ato-conjunto-comitê">Ato conjunto × comitê</h3>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Ato normativo conjunto — art. 29</th>
+<th>Comitê — art. 30</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instrumento de produção normativa coordenada</td>
+<td>Espaço institucional de intercâmbio e coordenação</td>
+</tr>
+<tr class="even">
+<td>Editado por duas ou mais agências</td>
+<td>Pode envolver agências entre si ou órgãos do SBDC</td>
+</tr>
+<tr class="odd">
+<td>Exige aprovação pelo órgão colegiado competente de cada agência</td>
+<td>A lei autoriza a constituição do comitê</td>
+</tr>
+<tr class="even">
+<td><mark class="d">Deve</mark> prever fiscalização e solução de controvérsias</td>
+<td>Busca orientações/procedimentos comuns e consulta recíproca</td>
+</tr>
+<tr class="odd">
+<td>Produz uma disciplina normativa conjunta</td>
+<td>Não é, por si só, um ato normativo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ponto de prova:</strong> o art. 30 não limita os comitês à interação entre agências reguladoras: também admite a participação de órgãos integrantes do <strong>SBDC</strong>.</p>
+
+<figure><figcaption>Ato conjunto ou comitê?</figcaption><div class="node q"><b>Há mais de uma regulação ou agência envolvida</b><span>qual é o objetivo?</span></div><div class="fork"><div><div class="arrow"><span>criar regra comum</span></div><div class="node "><b>Ato normativo conjunto (art. 29)</b><span>aprovado por cada colegiado, com fiscalização e solução de controvérsias</span></div></div><div><div class="arrow"><span>trocar informações e alinhar</span></div><div class="node "><b>Comitê (art. 30)</b><span>entre agências ou com o SBDC; não é ato normativo</span></div></div></div></figure></section><h1 id="c3" class="c3"><small>Capítulo V</small>Articulação com órgãos de defesa do consumidor e do meio ambiente (arts. 31–33)</h1>
+<section id="s9" class="c3"><h2 id="defesa-do-consumidor-e-do-usuário-de-serviço-público-art.-31">9. Defesa do consumidor e do usuário de serviço público (art. 31)</h2>
+<p>A agência reguladora <mark class="d">deve</mark> zelar pelo cumprimento da legislação de defesa do consumidor, no exercício de suas atribuições e em articulação com:</p><ul><li>o <strong>Sistema Nacional de Defesa do Consumidor (SNDC)</strong>; e</li><li>o órgão de defesa do consumidor do Ministério da Justiça e Segurança Pública.</li></ul>
+<p>Para isso, a agência monitora e acompanha as práticas de mercado dos agentes do setor regulado.</p>
+<h3 id="por-que-a-agência-também-atua-na-proteção-do-consumidor">9.1. Por que a agência também atua na proteção do consumidor?</h3>
+<p>A relação de consumo em um setor regulado pode envolver aspectos técnicos que exigem conhecimento especializado: continuidade do serviço, qualidade, padrões de atendimento, medição, cobrança, acesso e segurança.</p>
+<p>A proteção do consumidor, portanto, pode depender tanto da atuação dos órgãos gerais de defesa do consumidor quanto da atuação técnica da agência setorial.</p>
+<p class="ex"><strong>Exemplo:</strong> reclamações sobre interrupções frequentes de um serviço público podem envolver direitos do consumidor, mas também padrões técnicos de continuidade e qualidade definidos para o setor. A articulação permite combinar a perspectiva consumerista com a expertise regulatória.</p>
+<h3 id="formas-de-articulação-possibilidade-de-cooperação-art.-31-1º-e-2º">9.2. Formas de articulação: possibilidade de cooperação (art. 31, §§ 1º e 2º)</h3>
+<p>A agência <strong><mark class="f">poderá</mark></strong>:</p><ul><li>articular-se com órgãos e entidades integrantes do SNDC;</li><li>firmar convênios e acordos de cooperação para colaboração mútua.</li></ul>
+<p><strong>Limite expresso:</strong> <mark class="v">é vedada</mark> a <strong>delegação de competências</strong> que tenham sido atribuídas à agência por lei específica de proteção e defesa do consumidor no âmbito do setor regulado.</p>
+<h3 id="cooperação-não-é-delegação">9.3. Cooperação não é delegação</h3>
+<ul>
+<li><strong>Cooperação:</strong> compartilhar informações, organizar fluxos, realizar ações coordenadas e colaborar dentro das competências de cada instituição.</li>
+<li><strong>Delegação:</strong> transferir o exercício de uma competência a outro ente ou órgão.</li>
+</ul>
+<p>A lei permite a primeira e proíbe, nesse contexto, a segunda quanto às competências consumeristas específicas atribuídas à agência.</p>
+<p class="ex"><strong>Exemplo:</strong> agência e Procon podem organizar um fluxo para encaminhar reclamações técnicas e compartilhar dados. Isso não autoriza a agência a transferir ao Procon, por convênio, uma competência regulatória consumerista que a lei atribuiu especificamente à própria agência.</p>
+<blockquote class="trap">
+<p><strong>Pegadinha:</strong> a <mark class="v">vedação</mark> não significa que agência e SNDC não possam cooperar. O próprio artigo autoriza convênios e acordos; o que não se pode fazer é delegar as competências específicas indicadas no § 2º.</p>
+</blockquote>
+</section><section id="s10" class="c3"><h2 id="termo-de-ajustamento-de-conduta-tac-art.-32">10. Termo de ajustamento de conduta — TAC (art. 32)</h2>
+<p>As agências reguladoras são autorizadas a celebrar <strong>termo de ajustamento de conduta</strong> com pessoas físicas ou jurídicas sujeitas à sua competência regulatória.</p>
+<p>O TAC:</p><ul><li>é instrumento de adequação consensual da conduta;</li><li>pode ser celebrado para o cumprimento da Lei nº 13.848/2019;</li><li>tem <strong>força de título executivo extrajudicial</strong>;</li><li><mark class="d">deve</mark> observar os requisitos do art. 4º-A da Lei nº 9.469/1997.</li></ul>
+<h3 id="o-que-significa-ter-força-de-título-executivo-extrajudicial">10.1. O que significa ter força de título executivo extrajudicial?</h3>
+<p>Significa que, se o compromisso assumido não for cumprido, o termo pode fundamentar execução judicial, desde que atendidos os requisitos legais aplicáveis. Em regra, não é necessário primeiro obter uma sentença que reconheça o compromisso para só então buscar sua execução.</p>
+<p class="ex"><strong>Exemplo:</strong> uma prestadora assume, em TAC, obrigação de corrigir determinada prática e cumprir um cronograma. Se descumprir o compromisso, o TAC, por possuir força executiva extrajudicial, pode ser levado à execução judicial nos termos legais.</p>
+<h3 id="efeito-sobre-sanções-administrativas-art.-32-1º">10.2. Efeito sobre sanções administrativas (art. 32, § 1º)</h3>
+<p>Enquanto durar a vigência do TAC, ficará <strong>suspensa</strong> a aplicação de sanções administrativas de competência da agência à pessoa que o assinou, <strong>em relação aos fatos que deram causa à celebração do termo</strong>.</p>
+<p>A suspensão tem limites importantes:</p>
+<ul>
+<li>é temporária: dura enquanto vigente o TAC;</li>
+<li>é subjetiva: beneficia a pessoa física ou jurídica que o firmou;</li>
+<li>é objetiva: alcança os fatos que motivaram a celebração;</li>
+<li>não equivale a anistia, perdão definitivo ou extinção automática da infração.</li>
+</ul>
+<p class="ex"><strong>Exemplo:</strong> se o TAC trata de uma prática específica de cobrança, a suspensão prevista no § 1º está vinculada aos fatos que deram causa àquele termo. Não se <mark class="d">deve</mark> concluir que a empresa fica imune a sanções por qualquer outra infração ou por fatos estranhos ao compromisso.</p>
+<blockquote class="trap">
+<p><strong>Pegadinha central:</strong> o dispositivo fala em <strong>suspensão da aplicação de sanções</strong>, e não em extinção definitiva da responsabilidade ou imunidade geral do compromissário.</p>
+</blockquote>
+<h3 id="tac-da-lei-da-ação-civil-pública-dever-de-comunicação-art.-32-2º">10.3. TAC da Lei da Ação Civil Pública: dever de comunicação (art. 32, § 2º)</h3>
+<p>A agência <mark class="d">deverá</mark> ser comunicada quando for celebrado o TAC referido no art. 5º, § 6º, da Lei nº 7.347/1985, <strong>caso o termo tenha por objeto matéria regulatória de competência da agência</strong>.</p>
+<p>Distinção:</p><ul><li><strong>TAC celebrado pela própria agência:</strong> autorização expressa do caput do art. 32. - <strong>TAC celebrado com fundamento na Lei da Ação Civil Pública por outro legitimado:</strong> a agência <mark class="d">deve</mark> ser comunicada se o objeto envolver matéria regulatória de sua competência.</li></ul>
+<p>A comunicação permite que a agência tome conhecimento de compromisso firmado fora de sua estrutura, mas que pode repercutir sobre a regulação do setor.</p>
+<figure><figcaption>Simulador: a sanção fica suspensa? (art. 32, § 1º)</figcaption><p>Marque as condições presentes no caso. Só o conjunto completo produz o efeito.</p><div class="gate" data-y="Sim: aplicação da sanção suspensa. Não é anistia nem extinção." data-n="Não: o § 1º não suspende esta sanção."><label><input type="checkbox"><span>O TAC está vigente</span></label><label><input type="checkbox"><span>A sanção é de competência da agência</span></label><label><input type="checkbox"><span>Atinge quem assinou o TAC</span></label><label><input type="checkbox"><span>Refere-se aos fatos que motivaram o TAC</span></label><output aria-live="polite"></output></div></figure></section><section id="s11" class="c3"><h2 id="articulação-com-órgãos-de-defesa-do-meio-ambiente-art.-33">11. Articulação com órgãos de defesa do meio ambiente (art. 33)</h2>
+<p>As agências <strong><mark class="f">poderão</mark></strong> celebrar convênios e acordos de cooperação com órgãos de defesa do meio ambiente.</p>
+<h3 id="objetivos-expressos">Objetivos expressos</h3>
+<ol type="1">
+<li>intercâmbio de informações;</li>
+<li>padronização de exigências e procedimentos;</li>
+<li>celeridade na emissão de licenças ambientais;</li>
+<li>maior eficiência nos processos de fiscalização.</li>
+</ol>
+<p class="ex"><strong>Exemplo:</strong> empreendimento de infraestrutura sujeito à regulação setorial e ao licenciamento ambiental pode enfrentar exigências técnicas e fiscalizações relacionadas. A cooperação pode reduzir pedidos redundantes, alinhar procedimentos e facilitar a circulação de informações.</p>
+<h3 id="atenção-o-que-o-art.-33-não-estabelece">Atenção: o que o art. 33 não estabelece</h3>
+<ul>
+<li>Não transfere automaticamente à agência reguladora a competência para conceder licença ambiental.</li>
+<li>Não elimina a necessidade de licenciamento ambiental quando exigido.</li>
+<li>Não autoriza ignorar normas ambientais.</li>
+<li>Não determina que toda licença seja concedida; busca <strong>celeridade e eficiência</strong> na tramitação.</li>
+</ul>
+<p><strong>Racional:</strong> a integração pretende reduzir demora e duplicidade administrativa sem apagar as competências próprias dos órgãos ambientais.</p>
+
+</section><h1 id="c4" class="c4"><small>Capítulo VI</small>Interação operacional entre agências federais e órgãos reguladores estaduais, distritais e municipais (arts. 34–35)</h1>
+<section id="s12" class="c4"><h2 id="ideia-central-descentralizar-a-execução-sem-transferir-a-competência-normativa">12. Ideia central: descentralizar a execução, sem transferir a competência normativa</h2>
+<p>O art. 34 permite que as agências reguladoras federais articulem suas atividades com agências reguladoras ou órgãos de regulação dos Estados, do Distrito Federal e dos Municípios.</p>
+<p>A articulação pode envolver, mediante acordo de cooperação, a <strong>descentralização</strong> de atividades:</p><ul><li>fiscalizatórias;</li><li>sancionatórias; e</li><li>arbitrais.</li></ul>
+<p>A descentralização é <mark class="f">facultativa</mark>: a lei usa <strong>“<mark class="f">poderão</mark>”</strong> e prevê implementação <strong>a critério</strong> da agência federal.</p>
+<h3 id="exceção-expressa">Exceção expressa</h3>
+<p>As atividades do <strong>Sistema Único de Saúde (SUS)</strong> ficam fora desse regime e <mark class="d">devem</mark> observar a legislação própria.</p>
+</section><section id="s13" class="c4"><h2 id="o-que-pode-e-o-que-não-pode-ser-descentralizado">13. O que pode e o que não pode ser descentralizado?</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Atividade</th>
+<th>Regra do art. 34</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fiscalizatória</td>
+<td>Pode ser descentralizada</td>
+</tr>
+<tr class="even">
+<td>Sancionatória</td>
+<td>Pode ser descentralizada</td>
+</tr>
+<tr class="odd">
+<td>Arbitral</td>
+<td>Pode ser descentralizada</td>
+</tr>
+<tr class="even">
+<td>Normativa</td>
+<td><strong><mark class="v">Não pode</mark> ser delegada</strong> (§ 1º)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="por-que-a-competência-normativa-é-diferente">Por que a competência normativa é diferente?</h3>
+<p>A lei permite que o ente local execute determinadas tarefas regulatórias, mas preserva na agência federal a competência de estabelecer as normas federais aplicáveis.</p>
+<p class="ex"><strong>Exemplo:</strong> um órgão estadual pode receber atribuição para fiscalizar, em sua região, o cumprimento de regras federais de determinado setor. <mark class="v">Não pode</mark>, por essa delegação, criar normas regulatórias federais próprias ou alterar os padrões normativos definidos pela agência federal.</p>
+<blockquote>
+<p><strong>Fórmula de memorização:</strong> pode descentralizar a execução fiscalizatória, sancionatória e arbitral; <mark class="v">não pode</mark> delegar a competência normativa.</p>
+</blockquote>
+</section><section id="s14" class="c4"><h2 id="requisitos-para-a-descentralização-art.-34-2º-e-6º">14. Requisitos para a descentralização (art. 34, §§ 2º e 6º)</h2>
+<p>Não basta que o ente local queira receber a atividade. Há requisitos institucionais.</p>
+<h3 id="capacidade-técnica-e-administrativa-2º">14.1. Capacidade técnica e administrativa (§ 2º)</h3>
+<p>A agência ou órgão regulador estadual, distrital ou municipal interessado <mark class="d">deve</mark> possuir:</p><ul><li>serviços técnicos competentes;</li><li>serviços administrativos competentes;</li><li>estrutura devidamente organizada e aparelhada para executar as atividades.</li></ul>
+<p>As condições são estabelecidas no regimento interno da agência reguladora federal.</p>
+<p><strong>Racional:</strong> descentralizar para uma estrutura sem pessoal, organização ou capacidade técnica poderia comprometer a uniformidade e a qualidade da regulação.</p>
+<h3 id="autonomia-institucional-6º">14.2. Autonomia institucional (§ 6º)</h3>
+<p>Além dos requisitos do § 2º, a delegação de competências fiscalizatórias, sancionatórias e arbitrais só pode ocorrer em favor de agência ou órgão local que goze de <strong>autonomia assegurada por regime jurídico compatível com a Lei nº 13.848/2019</strong>.</p>
+<p>Portanto, são requisitos cumulativos:</p><ol><li>capacidade técnica e administrativa adequada; e</li><li>autonomia institucional compatível.</li></ol>
+<p><strong>Ponto de prova:</strong> o § 6º acrescenta uma exigência ao § 2º; não o substitui.</p>
+<figure><figcaption>Simulador: pode descentralizar? (art. 34)</figcaption><p>Marque as condições presentes no caso. Só o conjunto completo produz o efeito.</p><div class="gate" data-y="Pode descentralizar (é faculdade, não dever)." data-n="Não pode: falta ao menos uma condição."><label><input type="checkbox"><span>Atividade fiscalizatória, sancionatória ou arbitral (não normativa)</span></label><label><input type="checkbox"><span>Não é atividade do SUS</span></label><label><input type="checkbox"><span>Há acordo de cooperação, a critério da agência federal</span></label><label><input type="checkbox"><span>Ente local tem estrutura técnica e administrativa (§ 2º)</span></label><label><input type="checkbox"><span>Ente local tem autonomia compatível (§ 6º)</span></label><output aria-live="polite"></output></div></figure></section><section id="s15" class="c4"><h2 id="regras-para-a-execução-local-das-atividades-delegadas-art.-34-3º-a-5º">15. Regras para a execução local das atividades delegadas (art. 34, §§ 3º a 5º)</h2>
+<h3 id="acompanhamento-permanente-pela-agência-federal-3º">15.1. Acompanhamento permanente pela agência federal (§ 3º)</h3>
+<p>A agência federal delegante <mark class="d">deverá</mark> acompanhar e avaliar <strong>permanentemente</strong> a execução das atividades delegadas, nos termos do acordo.</p>
+<p>A descentralização não significa abandono da atividade pela agência federal.</p>
+<h3 id="observância-das-normas-federais-4º">15.2. Observância das normas federais (§ 4º)</h3>
+<p>Ao fiscalizar com base na competência delegada, o órgão local <mark class="d">deve</mark> observar as normas legais e regulamentares federais pertinentes.</p>
+<p class="ex"><strong>Exemplo:</strong> o fiscal estadual que recebeu atribuição para fiscalizar uma concessionária <mark class="d">deve</mark> aplicar os parâmetros federais pertinentes, e não substituí-los por critérios locais incompatíveis.</p>
+<h3 id="proibição-de-criar-obrigação-contratual-nova-na-fiscalização-5º">15.3. Proibição de criar obrigação contratual nova na fiscalização (§ 5º)</h3>
+<p><mark class="v">É vedado</mark> ao órgão local conveniado, no exercício da competência fiscalizatória delegada, exigir da concessionária ou permissionária obrigação <strong>não prevista previamente em contrato</strong>.</p>
+<p>A regra impede que a descentralização seja usada para criar, durante a fiscalização, obrigações contratuais novas para o concessionário ou permissionário.</p>
+<p class="ex"><strong>Exemplo:</strong> se o contrato de concessão não prevê determinada obrigação operacional, o órgão local <mark class="v">não pode</mark>, sob o pretexto de fiscalizar a competência delegada, exigir seu cumprimento como se já fosse obrigação contratual.</p>
+<p><strong>Atenção à formulação:</strong> o § 5º não diz que contratos jamais podem ser alterados ou que nenhuma obrigação possa decorrer de normas válidas. Ele veda especificamente ao órgão local conveniado, no exercício da fiscalização delegada, exigir obrigação não prevista previamente em contrato. A análise de novas obrigações depende do regime jurídico e das competências aplicáveis, não podendo ser presumida a partir desse dispositivo.</p>
+</section><section id="s16" class="c4"><h2 id="quem-decide-em-grau-superior-instância-superior-e-recursal-art.-34-7º">16. Quem decide em grau superior? — instância superior e recursal (art. 34, § 7º)</h2>
+<p>Havendo delegação, a agência federal delegante permanece como <strong>instância superior e recursal</strong> das decisões tomadas no exercício da competência delegada.</p>
+<p>Consequências:</p><ul><li>a decisão local não se torna necessariamente a última palavra administrativa;</li><li>a agência federal conserva posição hierarquicamente superior no arranjo de delegação previsto na lei;</li><li>a agência federal mantém a função recursal indicada no dispositivo.</li></ul>
+<p><strong>Pegadinha:</strong> descentralizar a execução não significa abrir mão da supervisão nem da instância recursal federal.</p>
+</section><section id="s17" class="c4"><h2 id="repasse-de-receita-para-custear-a-descentralização-art.-35">17. Repasse de receita para custear a descentralização (art. 35)</h2>
+<p>No caso da descentralização do art. 34, <strong>parte da receita arrecadada pela agência federal <mark class="f">poderá</mark> ser repassada</strong> ao órgão ou agência reguladora estadual, distrital ou municipal.</p>
+<p>Características:</p><ul><li>o repasse é <strong><mark class="f">facultativo</mark></strong> (“<mark class="f">poderá</mark>”);</li><li><mark class="d">deve</mark> estar previsto na forma do respectivo acordo de cooperação;</li><li>destina-se ao custeio dos serviços locais;</li><li><mark class="d">deve</mark> ser <strong>compatível com os custos</strong> do órgão local para realizar as atividades delegadas.</li></ul>
+<h3 id="exemplo">Exemplo</h3>
+<p>Se o órgão estadual passa a executar fiscalizações em nome da agência federal, o acordo pode prever repasse de parte da receita arrecadada pela agência federal para custear pessoal, deslocamentos e estrutura necessários à atividade delegada. O valor <mark class="d">deve</mark> guardar compatibilidade com os custos da execução.</p>
+<blockquote class="trap">
+<p><strong>Pegadinha:</strong> a lei não determina repasse integral nem percentual fixo. Também não autoriza um repasse arbitrário: o parâmetro expresso é a compatibilidade com os custos das atividades delegadas.</p>
+</blockquote>
+
+<figure><figcaption>Quem faz o quê na descentralização</figcaption><div class="node "><b>Agência federal</b><span>mantém a competência normativa</span></div><div class="arrow"><span>acordo de cooperação; repasse possível, conforme os custos</span></div><div class="node "><b>Órgão local</b><span>fiscaliza, sanciona e arbitra, aplicando normas federais; não exige obrigação fora do contrato</span></div><div class="arrow"><span>decisões e execução sobem</span></div><div class="node "><b>Agência federal</b><span>acompanha sempre; instância superior e recursal</span></div></figure></section><section id="s0" class="c4"><h1 id="quadro-comparativo-geral-instrumentos-destinatários-e-limites">18. Quadro comparativo geral — instrumentos, destinatários e limites</h1>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Instrumento</th>
+<th>Dispositivo</th>
+<th>Quem interage</th>
+<th>Para que serve</th>
+<th>Limite / característica marcante</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cooperação e troca de experiências</td>
+<td>25</td>
+<td>Agência e órgão concorrencial</td>
+<td>Promover concorrência e eficácia antitruste</td>
+<td>Não confunde competências</td>
+</tr>
+<tr class="even">
+<td>Monitoramento setorial</td>
+<td>26</td>
+<td>Agência</td>
+<td>Acompanhar práticas de mercado</td>
+<td>Auxilia a autoridade concorrencial</td>
+</tr>
+<tr class="odd">
+<td>Parecer técnico</td>
+<td>26, § 2º</td>
+<td>Órgão concorrencial solicita à agência</td>
+<td>Subsidiar concentração e processo administrativo</td>
+<td>Parecer é subsídio, não decisão antitruste</td>
+</tr>
+<tr class="even">
+<td>Comunicação de indício</td>
+<td>27</td>
+<td>Agência → órgão concorrencial</td>
+<td>Informar fato que possa configurar infração</td>
+<td>Obrigatória e imediata</td>
+</tr>
+<tr class="odd">
+<td>Notificação de decisão</td>
+<td>28</td>
+<td>Cade → agência</td>
+<td>Permitir providências regulatórias</td>
+<td>Até <mark class="t">48h</mark> após publicação do acórdão</td>
+</tr>
+<tr class="even">
+<td>Ato normativo conjunto</td>
+<td>29</td>
+<td>Duas ou mais agências</td>
+<td>Disciplinar matéria multissetorial</td>
+<td>Aprovação por cada colegiado; fiscalização e solução de controvérsias</td>
+</tr>
+<tr class="odd">
+<td>Comitê</td>
+<td>30</td>
+<td>Agências entre si ou com SBDC</td>
+<td>Intercâmbio e orientações comuns</td>
+<td>Não é, por si só, ato normativo</td>
+</tr>
+<tr class="even">
+<td>Articulação consumerista</td>
+<td>31</td>
+<td>Agência e SNDC/órgão do MJSP</td>
+<td>Proteger consumidor e usuário</td>
+<td>Cooperação permitida; delegação de competências específicas <mark class="v">vedada</mark></td>
+</tr>
+<tr class="odd">
+<td>TAC regulatório</td>
+<td>32</td>
+<td>Agência e regulado</td>
+<td>Ajustar conduta</td>
+<td>Título executivo extrajudicial; suspensão sancionatória limitada</td>
+</tr>
+<tr class="even">
+<td>Convênio ambiental</td>
+<td>33</td>
+<td>Agência e órgão ambiental</td>
+<td>Informação, padronização, licenciamento mais célere e fiscalização eficiente</td>
+<td>Não transfere automaticamente licenciamento</td>
+</tr>
+<tr class="odd">
+<td>Descentralização operacional</td>
+<td>34</td>
+<td>Agência federal e órgão/agência local</td>
+<td>Executar atividades no território</td>
+<td>Normativa não delegável; requisitos de capacidade e autonomia</td>
+</tr>
+<tr class="even">
+<td>Repasse de receita</td>
+<td>35</td>
+<td>Agência federal → órgão/agência local</td>
+<td>Custear atividade descentralizada</td>
+<td><mark class="f">Facultativo</mark> e compatível com custos</td>
+</tr>
+</tbody>
+</table></div>
+
+</section><section id="s0" class="c4"><h1 id="quadro-de-prazos-deveres-e-expressões-que-merecem-atenção">19. Quadro de prazos, deveres e expressões que merecem atenção</h1>
+<div class="tw"><table>
+
+<thead>
+<tr class="header">
+<th>Dispositivo</th>
+<th>Expressão legal</th>
+<th>Natureza</th>
+<th>Como memorizar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Art. 25</td>
+<td>“<mark class="d">devem</mark> atuar em estreita cooperação”</td>
+<td>Dever de atuação cooperativa</td>
+<td>Concorrência: cooperação é diretriz obrigatória</td>
+</tr>
+<tr class="even">
+<td>Art. 26</td>
+<td>“incumbe às agências […] monitorar e acompanhar”</td>
+<td>Atribuição da agência</td>
+<td>Agência observa o mercado</td>
+</tr>
+<tr class="odd">
+<td>Art. 26, § 2º</td>
+<td>órgãos concorrenciais “<mark class="f">poderão</mark> solicitar” pareceres</td>
+<td>Faculdade do órgão concorrencial</td>
+<td>Parecer técnico pode ser solicitado</td>
+</tr>
+<tr class="even">
+<td>Art. 27</td>
+<td>“<mark class="d">deverá</mark> comunicá-lo <mark class="t">imediatamente</mark>”</td>
+<td>Dever da agência</td>
+<td>Indício concorrencial: comunicação imediata</td>
+</tr>
+<tr class="odd">
+<td>Art. 28</td>
+<td>“prazo máximo de <mark class="t">48 horas</mark> após a publicação”</td>
+<td>Prazo para o Cade notificar</td>
+<td>Decisão do Cade: <mark class="t">48h</mark> da publicação do acórdão</td>
+</tr>
+<tr class="even">
+<td>Art. 29</td>
+<td>agências “<mark class="f">poderão</mark> editar” atos conjuntos</td>
+<td>Faculdade</td>
+<td>Norma conjunta é possível, não obrigatória</td>
+</tr>
+<tr class="odd">
+<td>Art. 29, § 2º</td>
+<td>atos “<mark class="d">deverão</mark> conter” regras e mecanismos</td>
+<td>Conteúdo obrigatório</td>
+<td>Ato conjunto precisa prever fiscalização e solução de controvérsias</td>
+</tr>
+<tr class="even">
+<td>Art. 30</td>
+<td>agências “<mark class="f">poderão</mark> constituir” comitês</td>
+<td>Faculdade</td>
+<td>Comitê é instrumento possível</td>
+</tr>
+<tr class="odd">
+<td>Art. 31, §§ 1º e 2º</td>
+<td>“<mark class="f">poderão</mark> articular-se” / “<mark class="f">poderão</mark> firmar”</td>
+<td>Faculdade</td>
+<td>Cooperação consumerista é autorizada</td>
+</tr>
+<tr class="even">
+<td>Art. 32</td>
+<td>agências “são autorizadas” a celebrar TAC</td>
+<td>Autorização legal</td>
+<td>TAC regulatório é permitido</td>
+</tr>
+<tr class="odd">
+<td>Art. 32, § 1º</td>
+<td>“ficará suspensa”</td>
+<td>Efeito legal durante a vigência</td>
+<td>Suspensão restrita aos fatos do TAC</td>
+</tr>
+<tr class="even">
+<td>Art. 32, § 2º</td>
+<td>agência “<mark class="d">deverá</mark> ser comunicada”</td>
+<td>Dever de comunicação</td>
+<td>TAC da LACP: comunicar se matéria for regulatória da agência</td>
+</tr>
+<tr class="odd">
+<td>Art. 33</td>
+<td>agências “<mark class="f">poderão</mark> articular-se”</td>
+<td>Faculdade</td>
+<td>Cooperação ambiental</td>
+</tr>
+<tr class="even">
+<td>Art. 34</td>
+<td>agências “<mark class="f">poderão</mark> promover” articulação e descentralização</td>
+<td>Faculdade, a critério da federal</td>
+<td>Descentralização não é automática</td>
+</tr>
+<tr class="odd">
+<td>Art. 34, § 1º</td>
+<td>“<mark class="v">É vedada</mark> a delegação de competências normativas”</td>
+<td>Proibição</td>
+<td>Norma fica com a agência federal</td>
+</tr>
+<tr class="even">
+<td>Art. 34, § 3º</td>
+<td>“permanentemente acompanhada e avaliada”</td>
+<td>Dever de supervisão</td>
+<td>Federal acompanha sempre</td>
+</tr>
+<tr class="odd">
+<td>Art. 34, § 5º</td>
+<td>“<mark class="v">É vedado</mark> […] exigir […] obrigação não prevista previamente em contrato”</td>
+<td>Proibição</td>
+<td>Fiscalização delegada não cria obrigação contratual</td>
+</tr>
+<tr class="even">
+<td>Art. 34, § 7º</td>
+<td>federal permanece “instância superior e recursal”</td>
+<td>Regra de competência</td>
+<td>Recurso sobe à agência federal</td>
+</tr>
+<tr class="odd">
+<td>Art. 35</td>
+<td>receita “<mark class="f">poderá</mark> ser repassada”</td>
+<td>Faculdade</td>
+<td>Repasse possível, não automático</td>
+</tr>
+<tr class="even">
+<td>Art. 35, parágrafo único</td>
+<td>repasse “<mark class="d">deverá</mark> ser compatível com os custos”</td>
+<td>Parâmetro obrigatório</td>
+<td>Valor <mark class="d">deve</mark> corresponder aos custos da execução</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prazo numérico expresso neste recorte:</strong> apenas o prazo máximo de <strong><mark class="t">48 horas</mark></strong> do art. 28. O art. 27 exige comunicação “imediata”, mas não fixa quantidade de horas ou dias.</p>
+
+</section><section id="s0" class="c4"><h1 id="pegadinhas-e-confusões-recorrentes">20. Pegadinhas e confusões recorrentes</h1>
+<ol type="1">
+<li><strong>Agência reguladora não é a autoridade antitruste por ser reguladora.</strong> A aplicação da legislação concorrencial, a análise de concentrações e a apuração de infrações cabem aos órgãos de defesa da concorrência (art. 26, § 1º).</li>
+<li><strong>Monitorar não é julgar infração concorrencial.</strong> A agência acompanha o setor e comunica fatos potencialmente ilícitos (arts. 26 e 27).</li>
+<li><strong>Art. 27 e art. 28 têm sentidos opostos.</strong> No art. 27, agência comunica indício à autoridade concorrencial; no art. 28, Cade comunica decisão à agência.</li>
+<li><strong>“<mark class="t">Imediatamente</mark>” não é “em <mark class="t">48 horas</mark>”.</strong> <mark class="t">Imediatamente</mark> é a expressão do art. 27; <mark class="t">48 horas</mark> é o prazo do art. 28, contado da publicação do acórdão.</li>
+<li><strong>Parecer técnico não equivale a decisão.</strong> O órgão concorrencial pode pedir subsídio técnico à agência (art. 26, § 2º).</li>
+<li><strong>Ato normativo conjunto não é comitê.</strong> O primeiro produz disciplina normativa e precisa ser aprovado por cada agência; o segundo é espaço de intercâmbio e consulta (arts. 29 e 30).</li>
+<li><strong>Ato conjunto precisa tratar de fiscalização e controvérsias.</strong> Esses elementos são exigidos pelo art. 29, § 2º.</li>
+<li><strong>Comitês podem incluir o SBDC.</strong> Não se limitam à interação entre agências (art. 30).</li>
+<li><strong>Cooperação com o SNDC não permite delegar competências consumeristas específicas.</strong> Convênio é possível; delegação indicada no art. 31, § 2º, <mark class="v">é vedada</mark>.</li>
+<li><strong>TAC não significa imunidade geral.</strong> A suspensão de sanções é temporária e limitada aos fatos que deram causa ao termo (art. 32, § 1º).</li>
+<li><strong>O TAC do art. 32 e o TAC da Lei da Ação Civil Pública não são a mesma situação procedimental.</strong> No segundo caso, o § 2º prevê comunicação à agência se o objeto for matéria regulatória de sua competência.</li>
+<li><strong>Cooperação ambiental não equivale a transferência do licenciamento.</strong> O art. 33 fala em intercâmbio, padronização, celeridade e eficiência.</li>
+<li><strong>Descentralização não inclui competência normativa.</strong> Fiscalizatória, sancionatória e arbitral podem ser descentralizadas; normativa não (art. 34, § 1º).</li>
+<li><strong>A descentralização exige estrutura e autonomia.</strong> Os requisitos dos §§ 2º e 6º são cumulativos.</li>
+<li><strong>O órgão local <mark class="d">deve</mark> aplicar as normas federais pertinentes.</strong> Não ganha liberdade para substituí-las (art. 34, § 4º).</li>
+<li><strong>O fiscal local <mark class="v">não pode</mark> inventar obrigação contratual.</strong> A <mark class="v">vedação</mark> do § 5º protege concessionárias e permissionárias contra exigências não previstas previamente no contrato.</li>
+<li><strong>A agência federal não perde o controle.</strong> Acompanha permanentemente e permanece instância superior e recursal (art. 34, §§ 3º e 7º).</li>
+<li><strong>Repasse de receita não é automático nem integral.</strong> É <mark class="f">facultativo</mark> e <mark class="d">deve</mark> ser compatível com os custos (art. 35).</li>
+</ol>
+
+</section><section id="s0" class="c4"><h1 id="esquemas-de-memorização">21. Esquemas de memorização</h1>
+</section><section id="s21" class="c4"><h2 id="concorrência-dois-fluxos">21.1. Concorrência: dois fluxos</h2>
+<pre class="text"><code>AGÊNCIA REGULADORA
+  ├─ monitora práticas de mercado
+  ├─ identifica fato que possa configurar infração
+  └─ comunica IMEDIATAMENTE
+           ↓
+ÓRGÃO DE DEFESA DA CONCORRÊNCIA
+  ├─ aplica a legislação antitruste
+  ├─ analisa atos de concentração
+  └─ instaura/instrui processos por infração
+
+Fluxo de retorno:
+CADE ── decisão publicada ──&gt; AGÊNCIA
+       notificação em até 48h</code></pre>
+</section><section id="s21" class="c4"><h2 id="coordenação-entre-agências">21.2. Coordenação entre agências</h2>
+<pre class="text"><code>MATÉRIA COM MAIS DE UMA REGULAÇÃO SETORIAL
+  ├─ ATO NORMATIVO CONJUNTO (art. 29)
+  │    ├─ aprovação em cada agência
+  │    └─ prevê fiscalização + solução de controvérsias
+  │
+  └─ COMITÊ (art. 30)
+       ├─ intercâmbio de experiências/informações
+       ├─ orientações e procedimentos comuns
+       └─ consulta recíproca sobre normas</code></pre>
+</section><section id="s21" class="c4"><h2 id="descentralização-federativa">21.3. Descentralização federativa</h2>
+<pre class="text"><code>AGÊNCIA FEDERAL
+  │
+  ├─ acordo de cooperação
+  │
+  ▼
+AGÊNCIA/ÓRGÃO ESTADUAL, DISTRITAL OU MUNICIPAL
+  ├─ pode executar: fiscalização, sanção e arbitragem
+  ├─ não recebe: competência normativa
+  ├─ precisa: estrutura técnica/administrativa + autonomia
+  ├─ deve observar: normas federais
+  └─ não pode exigir: obrigação contratual não prevista
+  │
+  ▼
+AGÊNCIA FEDERAL
+  ├─ acompanha e avalia permanentemente
+  ├─ permanece instância superior e recursal
+  └─ pode repassar receita, conforme custos e acordo</code></pre>
+</section><section id="s21" class="c4"><h2 id="frase-resumo-dos-capítulos">21.4. Frase-resumo dos capítulos</h2>
+<ul>
+<li><strong>Concorrência (25–28):</strong> agência acompanha e informa; autoridade concorrencial aplica a lei; Cade devolve decisões à agência.</li>
+<li><strong>Agências entre si (29–30):</strong> podem normatizar conjuntamente e criar comitês de coordenação.</li>
+<li><strong>Consumidor e meio ambiente (31–33):</strong> cooperação para proteção e eficiência, sem confundir ou transferir competências indevidamente; TAC é instrumento consensual próprio.</li>
+<li><strong>Entes subnacionais (34–35):</strong> execução pode ser descentralizada, mas a norma e a supervisão permanecem federais.</li>
+</ul>
+
+</section><section id="s22" class="c4"><h2 id="checklist-final-de-revisão">22. Checklist final de revisão</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Sei distinguir regulação setorial de defesa da concorrência.</label></li>
+<li><label><input type="checkbox" />Sei que a agência monitora o mercado, mas a autoridade concorrencial aplica a legislação antitruste.</label></li>
+<li><label><input type="checkbox" />Sei o conteúdo e a direção dos fluxos dos arts. 27 e 28.</label></li>
+<li><label><input type="checkbox" />Memorizei: art. 27 = comunicação imediata; art. 28 = até <mark class="t">48 horas</mark> da publicação do acórdão.</label></li>
+<li><label><input type="checkbox" />Sei que parecer técnico é subsídio, não decisão.</label></li>
+<li><label><input type="checkbox" />Distingo ato normativo conjunto de comitê.</label></li>
+<li><label><input type="checkbox" />Sei quais elementos o ato normativo conjunto <mark class="d">deve</mark> prever.</label></li>
+<li><label><input type="checkbox" />Sei que comitês podem envolver órgãos do SBDC.</label></li>
+<li><label><input type="checkbox" />Distingo cooperação com o SNDC de delegação de competência consumerista.</label></li>
+<li><label><input type="checkbox" />Sei o efeito do TAC e os limites da suspensão de sanções.</label></li>
+<li><label><input type="checkbox" />Sei quando a agência <mark class="d">deve</mark> ser comunicada sobre TAC da Lei da Ação Civil Pública.</label></li>
+<li><label><input type="checkbox" />Sei os objetivos da articulação ambiental e o que ela não transfere.</label></li>
+<li><label><input type="checkbox" />Memorizei as atividades descentralizáveis e a <mark class="v">vedação</mark> à delegação normativa.</label></li>
+<li><label><input type="checkbox" />Sei os requisitos cumulativos de capacidade técnica/administrativa e autonomia.</label></li>
+<li><label><input type="checkbox" />Sei que a agência federal acompanha permanentemente e é instância superior e recursal.</label></li>
+<li><label><input type="checkbox" />Sei a <mark class="v">vedação</mark> do órgão local quanto a obrigações não previstas previamente em contrato.</label></li>
+<li><label><input type="checkbox" />Sei que o repasse de receita é <mark class="f">facultativo</mark> e compatível com os custos.</label></li>
+</ul>
+
+<p><strong>Base normativa do material:</strong> Lei nº 13.848/2019, arts. 25 a 35, conforme o recorte fornecido. Para uso em prova, confira também a redação consolidada da lei e eventuais alterações legislativas posteriores.</p>
+</section></main><script>
+document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+document.querySelectorAll('.gate').forEach(g=>{const i=[...g.querySelectorAll('input')],o=g.querySelector('output'),u=()=>{const ok=i.every(x=>x.checked);o.textContent=ok?g.dataset.y:g.dataset.n;o.className=ok?'ok':''};g.onchange=u;u()});
+const K='lei13848-25a35',b=[...document.querySelectorAll('.task-list input')],p=document.createElement('progress');p.max=b.length;
+let s=[];try{s=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+b.forEach((x,i)=>{x.checked=!!s[i];x.onchange=()=>{p.value=b.filter(y=>y.checked).length;try{localStorage.setItem(K,JSON.stringify(b.map(y=>y.checked)))}catch(e){}}});
+if(b.length){p.value=b.filter(y=>y.checked).length;p.setAttribute('aria-label','Progresso da revisão');b[0].closest('ul').before(p)}
+document.getElementById('ex').onclick=e=>{const s=document.body.classList.toggle('short');e.target.textContent=s?'Mostrar exemplos':'Ocultar exemplos'};</script></body></html>

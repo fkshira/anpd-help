@@ -1,0 +1,672 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Regulação e agências reguladoras</title><meta name="claude:search" content="Guia de estudo sobre regulação estatal e agências reguladoras, com texto organizado por capítulos, grifos, diagramas, busca e modo de revisão."><style>
+:root{--bg:#f3f6f8;--s:#fff;--t:#172530;--m:#566976;--a:#0b6b73;--l:#d3dee4;--mk:#ffe58a;--nc:#fdeee9;--ncl:#b8432b;--ex:#e8f4ee;--exl:#2e7d55;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a21;--s:#18252e;--t:#e4edf2;--m:#9db0bd;--a:#5cc5cc;--l:#2d404c;--mk:#6b5711;--nc:#33211e;--ncl:#f08a70;--ex:#162d24;--exl:#6bc595;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a21;--s:#18252e;--t:#e4edf2;--m:#9db0bd;--a:#5cc5cc;--l:#2d404c;--mk:#6b5711;--nc:#33211e;--ncl:#f08a70;--ex:#162d24;--exl:#6bc595;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.65 Charter,Georgia,serif}
+header,.wrap{max-width:1100px;margin:auto;padding:20px 16px}h1,h2,h3,h4,nav,.bar,figure{font-family:system-ui,sans-serif;line-height:1.3}
+h1{font-size:2rem;margin:0;color:var(--a)}a{color:var(--a)}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px}@media(max-width:800px){.wrap{display:block}}
+nav{position:sticky;top:12px;align-self:start;font-size:.9rem}@media(max-width:800px){nav{position:static;margin-bottom:16px}}nav a{display:block;padding:5px 0;text-decoration:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button,input[type=search]{font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(--l);border-radius:6px;background:var(--s);color:var(--t)}button[aria-pressed=true]{background:var(--a);color:var(--bg)}
+.cap{border-bottom:3px solid var(--a);padding-bottom:6px;margin-top:44px}h2:not(.cap){margin-top:34px;color:var(--a)}h3{margin-top:30px;border-top:1px solid var(--l);padding-top:16px}
+p.def,p.ex,.ncb,p.nc{padding:10px 14px;border-left:4px solid var(--a);background:var(--s)}p.ex{border-color:var(--exl);background:var(--ex)}p.nc,.ncb{border-color:var(--ncl);background:var(--nc)}.ncb p.nc{border:0;padding:0;margin:0}p.ref{font-size:.9rem;color:var(--m)}
+mark{background:var(--mk);color:inherit;padding:0 2px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--s);font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 10px;text-align:left}
+figure{margin:26px 0;padding:16px;border:2px solid var(--a);border-radius:10px;background:var(--s)}figcaption{font-weight:700;margin-bottom:12px}small{display:block;color:var(--m);margin-top:8px}
+.n{border:1px solid var(--l);border-radius:6px;padding:10px;font-size:.9rem}.n strong{display:block}.w{background:var(--nc)}.c{background:var(--ex);text-align:center;align-self:center}
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:stretch;font-size:.85rem;overflow-wrap:anywhere}
+.tl{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}@media(max-width:560px){.tl{grid-template-columns:1fr}}
+.fl{padding-left:20px}.fl li{margin-bottom:12px}.fl span,.fl b{display:block}.fl b{color:var(--a);border-left:3px solid var(--a);padding-left:10px}
+#cond label{display:block;padding:5px 0}#res{margin-top:8px;font-weight:700}
+body.rev .txt>p:not(.def):not(.nc),body.rev .txt>p.ex,body.rev .txt>figure{display:none}
+</style></head><body>
+<header><h1>Noções de regulação e agências reguladoras</h1><p>Edital: papel regulador do Estado, itens 1.1 a 1.3. “Regulação” é um conceito polissêmico: a definição correta depende do contexto da questão.</p>
+<div class="bar"><input type="search" id="bs" placeholder="Buscar conceito" aria-label="Buscar conceito"><button id="rv" aria-pressed="false">Revisão: definições e pegadinhas</button><button id="gr" aria-pressed="true">Grifos</button></div><div id="nr" role="status"></div></header>
+<div class="wrap"><nav aria-label="Índice"><a href="#s1">1. Mapa geral: por que o Estado regula?</a><a href="#s2">2. Pressupostos, objetivos e instrumentos da regulação estatal</a><a href="#s3">3. Conceitos básicos de economia da regulação</a><a href="#s4">4. Estado e regulação</a><a href="#s5">5. Relações conceituais e pegadinhas recorrentes</a><a href="#s6">6. Referências teóricas e normativas para aprofundamento</a><a href="#s7">7. Síntese para revisão rápida</a><a href="#s8">8. Como raciocinar em questões de prova</a></nav><main class="txt"><h2 class="cap" id="s1">1. Mapa geral: por que o Estado regula?</h2>
+<p>A regulação estatal parte da ideia de que mercados são mecanismos importantes de coordenação econômica, mas nem sempre produzem, por si sós, resultados eficientes, seguros, sustentáveis ou socialmente desejáveis. O Estado pode estabelecer regras, fiscalizar, induzir comportamentos e aplicar sanções para proteger interesses coletivos.</p>
+<p>Há duas justificativas gerais que convém separar:</p>
+<ol>
+<li><strong>Eficiência e correção de problemas de mercado:</strong> a intervenção procura reduzir perdas de bem-estar decorrentes de monopólios, externalidades, bens públicos, informação assimétrica etc.</li>
+<li><strong>Objetivos distributivos e de proteção social:</strong> a intervenção busca resultados considerados justos ou desejáveis, como universalização de serviços, proteção de consumidores, saúde, segurança e meio ambiente — mesmo quando não há uma falha de mercado em sentido econômico estrito.</li>
+</ol>
+<p>A existência de uma falha de mercado pode justificar a análise de uma intervenção, mas <strong>não prova automaticamente que regular seja a melhor solução</strong>. É necessário comparar alternativas, custos, benefícios, capacidade de implementação e riscos de falha de governo.</p>
+<h3>Quadro de orientação</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Conceitos centrais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Por que regular?</td>
+<td>Pressupostos, falhas de mercado, objetivos públicos</td>
+</tr>
+<tr>
+<td>O que regular?</td>
+<td>Preços, entrada e saída, qualidade, segurança, informação, impactos externos</td>
+</tr>
+<tr>
+<td>Como regular?</td>
+<td>Normas, licenças, fiscalização, sanções, incentivos, informação, contratos</td>
+</tr>
+<tr>
+<td>Quem regula?</td>
+<td>Legislativo, Executivo, órgãos reguladores e outras instituições competentes</td>
+</tr>
+<tr>
+<td>A regulação sempre melhora o resultado?</td>
+<td>Não. Há falhas de governo e custos regulatórios</td>
+</tr>
+<tr>
+<td>É possível reduzir ou mudar a regulação?</td>
+<td>Desregulação, re-regulação e revisão regulatória</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 class="cap" id="s2">2. Pressupostos, objetivos e instrumentos da regulação estatal</h2>
+<h2>2.1. Pressupostos da regulação estatal</h2>
+<h3>2.1.1. Existência de um problema público ou regulatório</h3>
+<p class="def"><strong>Definição.</strong> É a presença de uma situação que afeta interesses coletivos e para a qual a ação pública pode ser considerada necessária. O problema pode decorrer de uma falha de mercado, de um risco à saúde ou à segurança, de uma desigualdade relevante ou de outro objetivo legítimo de política pública.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma empresa de abastecimento de água pode ter incentivos insuficientes para investir em áreas de baixa renda. O problema pode envolver tanto a estrutura econômica do serviço quanto o objetivo público de ampliar o acesso.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong> <mark>Problema regulatório não é sinônimo de falha de mercado</mark>. Uma política pode perseguir objetivos distributivos, ambientais ou de proteção de direitos sem que seja possível enquadrá-la exclusivamente em uma falha de mercado.</p>
+<h3>2.1.2. Limites da coordenação espontânea pelo mercado</h3>
+<p class="def"><strong>Definição.</strong> A regulação pressupõe que, em determinadas circunstâncias, decisões descentralizadas de consumidores e empresas não conduzem ao resultado socialmente mais eficiente ou desejável.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma fábrica pode decidir produzir mais porque não suporta integralmente o custo da poluição que impõe aos moradores próximos. O preço do produto não reflete todo o custo social da produção.</p>
+<p class="nc"><strong>Não confundir.</strong> Isso não significa que o mercado sempre falhe, nem que o Estado disponha necessariamente de informação ou capacidade superiores. A análise deve comparar o funcionamento do mercado com as alternativas reais de intervenção pública.</p>
+<h3>2.1.3. Legitimidade, competência e base jurídica</h3>
+<p class="def"><strong>Definição.</strong> A intervenção regulatória deve ser exercida por autoridade competente, com fundamento jurídico e finalidade pública legítima. A Administração não pode criar obrigações ou sanções fora dos limites de suas competências.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma agência pode editar normas técnicas para o setor que a lei submeteu à sua competência, mas não pode, por ato infralegal, contrariar a lei ou criar competência que o legislador não lhe atribuiu.</p>
+<p class="nc"><strong>Não confundir.</strong> Autonomia técnica de uma agência <mark>não significa soberania</mark>, independência absoluta ou ausência de controle. A agência permanece submetida à Constituição, às leis, ao controle judicial e aos mecanismos institucionais aplicáveis.</p>
+<h3>2.1.4. Adequação, necessidade e proporcionalidade</h3>
+<p class="def"><strong>Definição.</strong> A medida deve ser apta a contribuir para o objetivo, não impor restrições desnecessárias e manter relação razoável entre custos e benefícios públicos.</p>
+<p class="ex"><strong>Exemplo.</strong> Para reduzir acidentes em determinado serviço, a agência pode exigir treinamento e padrões de manutenção. Uma proibição total da atividade, sem evidência de que medidas menos restritivas seriam insuficientes, pode ser desproporcional.</p>
+<p class="nc"><strong>Não confundir.</strong> A medida mais rigorosa <mark>não é necessariamente a mais eficaz</mark>. Intensidade regulatória e qualidade regulatória são coisas diferentes.</p>
+<p class="ref"><strong>Referência normativa brasileira:</strong> a Lei nº 13.848/2019, art. 4º, determina que as agências observem a <mark>adequação entre meios e fins</mark> e veda obrigações, restrições e sanções superiores ao necessário para atender ao interesse público.</p>
+<h3>2.1.5. Capacidade institucional e possibilidade de implementação</h3>
+<p class="def"><strong>Definição.</strong> Uma política regulatória pressupõe que existam condições institucionais mínimas para formular regras compreensíveis, obter informações, fiscalizar seu cumprimento e corrigir problemas.</p>
+<p class="ex"><strong>Exemplo.</strong> Exigir monitoramento sofisticado de emissões sem laboratórios, pessoal capacitado ou mecanismos confiáveis de medição pode produzir uma regra formalmente rigorosa, mas praticamente ineficaz.</p>
+<p class="nc"><strong>Não confundir.</strong> Editar uma norma <mark>não equivale a implementá-la</mark>. Regulação envolve desenho, execução, monitoramento, fiscalização e revisão.</p>
+<figure><figcaption>Posso regular assim? Marque as condições do caso</figcaption><div id="cond"><label><input type="checkbox"> Há um problema público</label><label><input type="checkbox"> Autoridade competente e base legal</label><label><input type="checkbox"> Medida adequada, necessária e proporcional</label><label><input type="checkbox"> Há capacidade de implementar</label></div><div class="n" id="res" aria-live="polite"></div><small>Esquema didático dos pressupostos (2.1). Mesmo com os quatro, compare alternativas, custos e falhas de governo.</small></figure><h2>2.2. Objetivos da regulação</h2>
+<p>Os objetivos podem coexistir e, por vezes, entrar em tensão. Uma boa questão de prova pode apresentar um objetivo como se fosse o único.</p>
+<h3>2.2.1. Promover concorrência e limitar poder de mercado</h3>
+<p class="def"><strong>Definição.</strong> Evitar que empresas com poder econômico reduzam a competição, dificultem a entrada de rivais, pratiquem condutas abusivas ou imponham preços e condições desfavoráveis aos usuários.</p>
+<p class="ex"><strong>Exemplo.</strong> Regras de acesso não discriminatório a uma infraestrutura essencial podem permitir que diferentes prestadores ofereçam serviços utilizando a mesma rede.</p>
+<p class="nc"><strong>Não confundir.</strong> Regulação setorial e defesa da concorrência são relacionadas, mas não idênticas. A defesa da concorrência combate condutas e estruturas anticoncorrenciais nos termos da legislação concorrencial; a regulação setorial também pode disciplinar aspectos técnicos, continuidade, qualidade e acesso a infraestruturas.</p>
+<h3>2.2.2. Corrigir externalidades e proteger terceiros</h3>
+<p class="def"><strong>Definição.</strong> Fazer com que os agentes considerem efeitos de suas decisões que recaem sobre pessoas não envolvidas diretamente na transação.</p>
+<p class="ex"><strong>Exemplo.</strong> Limites de emissão, padrões ambientais ou cobrança pelo lançamento de efluentes podem induzir uma empresa a incorporar parte do custo ambiental de sua atividade.</p>
+<p class="nc"><strong>Não confundir.</strong> Externalidade é o efeito sobre terceiros; não é qualquer custo empresarial nem qualquer consequência de uma decisão. Um custo pago diretamente pelo produtor é, em princípio, um custo privado, não uma externalidade.</p>
+<h3>2.2.3. Proteger consumidores e reduzir assimetrias de informação</h3>
+<p class="def"><strong>Definição.</strong> Melhorar a qualidade e a disponibilidade das informações, impedir práticas enganosas e estabelecer padrões mínimos para que usuários possam tomar decisões mais conscientes e seguras.</p>
+<p class="ex"><strong>Exemplo.</strong> Exigir que uma instituição informe de forma clara tarifas, riscos, condições contratuais e indicadores de qualidade.</p>
+<p class="nc"><strong>Não confundir.</strong> Informação obrigatória não elimina necessariamente a assimetria: o consumidor pode continuar sem capacidade técnica para avaliar todos os dados. Por isso, transparência pode precisar ser combinada com padrões de qualidade, certificação e fiscalização.</p>
+<h3>2.2.4. Garantir qualidade, segurança e continuidade</h3>
+<p class="def"><strong>Definição.</strong> Estabelecer padrões mínimos para evitar riscos excessivos, interrupções indevidas e prestação inadequada de serviços essenciais.</p>
+<p class="ex"><strong>Exemplo.</strong> Normas de segurança operacional, metas de continuidade de energia ou parâmetros de potabilidade da água.</p>
+<p class="nc"><strong>Não confundir.</strong> Continuidade não significa ausência absoluta de interrupções; pode haver eventos excepcionais, desde que tratados conforme padrões, planos e regras aplicáveis.</p>
+<h3>2.2.5. Promover universalização e objetivos distributivos</h3>
+<p class="def"><strong>Definição.</strong> Ampliar o acesso a bens e serviços considerados essenciais e enfrentar desigualdades territoriais ou socioeconômicas.</p>
+<p class="ex"><strong>Exemplo.</strong> Metas de expansão de redes de saneamento para localidades pouco atendidas.</p>
+<p class="nc"><strong>Não confundir.</strong> Universalização <mark>não é necessariamente sinônimo de gratuidade</mark>. Pode ser promovida por subsídios, obrigações de cobertura, tarifas sociais, fundos ou desenho contratual.</p>
+<h3>2.2.6. Proteger saúde, segurança, meio ambiente e outros interesses coletivos</h3>
+<p class="def"><strong>Definição.</strong> Prevenir danos e riscos relevantes à coletividade, inclusive quando a intervenção não se limita à eficiência econômica.</p>
+<p class="ex"><strong>Exemplo.</strong> Regras sanitárias para fabricação de alimentos e requisitos de segurança para instalações industriais.</p>
+<p class="nc"><strong>Não confundir.</strong> Regulação social não é “regulação sem economia”. Ela também afeta custos, preços, investimentos e incentivos; sua classificação decorre principalmente do interesse protegido.</p>
+<h3>2.2.7. Dar previsibilidade e estabilidade às relações reguladas</h3>
+<p class="def"><strong>Definição.</strong> Estabelecer regras claras, coerentes e relativamente estáveis para reduzir incerteza, facilitar planejamento e permitir controle das decisões públicas.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma metodologia tarifária previamente divulgada permite que prestadores e usuários compreendam os critérios de reajuste e revisão.</p>
+<p class="nc"><strong>Não confundir.</strong> Estabilidade <mark>não significa imutabilidade</mark>. Regras podem e devem ser revistas quando mudam as circunstâncias, desde que se respeitem a lei, a motivação, a transparência e as regras de transição aplicáveis.</p>
+<h2>2.3. Instrumentos de regulação</h2>
+<p>Instrumentos são os meios utilizados para alcançar objetivos regulatórios. Não se limitam à edição de normas.</p>
+<h3>2.3.1. Comando e controle (command and control)</h3>
+<p class="def"><strong>Definição.</strong> Estabelecimento de obrigações, proibições, padrões técnicos e limites de conduta, cujo descumprimento pode gerar medidas administrativas ou sanções.</p>
+<p class="ex"><strong>Exemplo.</strong> Fixar limite máximo de poluentes por unidade produzida e fiscalizar o cumprimento.</p>
+<p class="nc"><strong>Não confundir.</strong> Norma é o comando; fiscalização verifica o cumprimento; sanção é uma consequência jurídica do descumprimento. São elementos relacionados, mas distintos.</p>
+<h3>2.3.2. Licenças, autorizações, concessões e requisitos de entrada</h3>
+<p class="def"><strong>Definição.</strong> Condicionar o início ou o exercício de uma atividade ao atendimento de requisitos legais, técnicos ou de interesse público.</p>
+<p class="ex"><strong>Exemplo.</strong> Exigir licença ambiental antes da instalação de empreendimento potencialmente poluidor.</p>
+<p class="nc"><strong>Não confundir.</strong> Licença, autorização e concessão são categorias jurídicas diferentes e não devem ser tratadas como sinônimos. O regime e os efeitos dependem da legislação aplicável. Em economia, todas podem funcionar como mecanismos de controle de acesso, mas isso não apaga suas diferenças jurídicas.</p>
+<h3>2.3.3. Regulação de preços e tarifas</h3>
+<p class="def"><strong>Definição.</strong> Estabelecer, limitar ou supervisionar preços e tarifas, especialmente quando a concorrência é insuficiente ou quando há obrigações de serviço público.</p>
+<p class="ex"><strong>Exemplo.</strong> Definir metodologia de revisão tarifária de um serviço de distribuição de energia.</p>
+<p class="nc"><strong>Não confundir.</strong> Reajuste, revisão e definição inicial de tarifa podem ter fundamentos e periodicidades diferentes. Controle tarifário também não significa necessariamente fixar um preço único e imutável.</p>
+<h3>2.3.4. Padrões de desempenho e qualidade</h3>
+<p class="def"><strong>Definição.</strong> Fixar resultados mínimos ou indicadores que o prestador deve alcançar, deixando-lhe alguma liberdade sobre os meios utilizados.</p>
+<p class="ex"><strong>Exemplo.</strong> Estabelecer metas de duração máxima de interrupções ou índices mínimos de qualidade da água.</p>
+<p class="nc"><strong>Não confundir.</strong> Padrão de desempenho não é necessariamente prescrição detalhada de tecnologia. Pode regular o resultado, e não o método.</p>
+<h3>2.3.5. Incentivos econômicos</h3>
+<p class="def"><strong>Definição.</strong> Alterar custos e benefícios dos agentes para induzir condutas, por meio de tributos, taxas, subsídios, créditos, bônus, penalidades econômicas ou mecanismos negociáveis.</p>
+<p class="ex"><strong>Exemplo.</strong> Cobrar pelo uso de recurso ambiental escasso para incentivar redução do consumo e da poluição.</p>
+<p class="nc"><strong>Não confundir.</strong> Incentivo não é ausência de regulação. Instrumentos econômicos também são formas de intervenção estatal, embora deixem maior margem de escolha ao regulado.</p>
+<h3>2.3.6. Informação, transparência e divulgação obrigatória</h3>
+<p class="def"><strong>Definição.</strong> Exigir que empresas divulguem dados relevantes, padronizados e compreensíveis, permitindo comparação, controle social e decisões mais informadas.</p>
+<p class="ex"><strong>Exemplo.</strong> Publicar indicadores comparáveis de qualidade e reclamações de prestadores de serviço.</p>
+<p class="nc"><strong>Não confundir.</strong> Transparência é um instrumento, não garantia automática de compreensão ou de correção do problema. Informação excessiva, incompreensível ou sem padronização pode ter utilidade reduzida.</p>
+<h3>2.3.7. Autorregulação e corregulação</h3>
+<p class="def"><strong>Definição.</strong> Na autorregulação, os próprios agentes ou entidades do setor elaboram ou administram padrões de conduta. Na corregulação, há combinação de atuação privada e supervisão ou enquadramento público.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma entidade setorial cria código de boas práticas, sujeito a requisitos de transparência e supervisão pública.</p>
+<p class="nc"><strong>Não confundir.</strong> Autorregulação não significa ausência necessária do Estado. O poder público pode reconhecer, supervisionar ou impor limites à atuação autorregulatória.</p>
+<h3>2.3.8. Contratos, concessões e metas regulatórias</h3>
+<p class="def"><strong>Definição.</strong> Utilizar contratos e instrumentos de delegação para especificar obrigações, investimentos, níveis de serviço, riscos, tarifas e mecanismos de acompanhamento.</p>
+<p class="ex"><strong>Exemplo.</strong> Contrato de concessão de rodovia que define padrões de conservação, obras, atendimento ao usuário e indicadores de desempenho.</p>
+<p class="nc"><strong>Não confundir.</strong> Regulação não se resume à fiscalização contratual. Pode haver normas gerais, decisões administrativas e supervisão setorial além das cláusulas do contrato.</p>
+<h3>2.3.9. Análise de Impacto Regulatório (AIR), consulta e avaliação posterior</h3>
+<p class="def"><strong>Definição.</strong> A AIR avalia previamente um problema regulatório, objetivos, alternativas e possíveis impactos, para subsidiar a decisão. A consulta pública recolhe contribuições dos interessados. A avaliação de resultado regulatório examina posteriormente se a intervenção atingiu seus objetivos.</p>
+<p class="ex"><strong>Exemplo.</strong> Antes de impor novo padrão técnico, a agência identifica o problema, compara alternativas, estima custos e benefícios e submete a proposta à participação social; depois, verifica seus efeitos.</p>
+<p class="nc"><strong>Não confundir.</strong></p><ul>
+<li><strong>AIR:</strong> análise ex ante, anterior à decisão normativa.</li>
+<li><strong>Consulta pública:</strong> mecanismo participativo de coleta de contribuições.</li>
+<li><strong>Avaliação de resultado:</strong> análise ex post, após a implementação.</li>
+<li><strong>Fiscalização:</strong> atividade de verificar cumprimento das regras.</li>
+</ul></div>
+<p class="ref"><strong>Referência normativa:</strong> Lei nº 13.848/2019, especialmente arts. 4º a 6º e 9º; Decreto nº 10.411/2020, sobre AIR e avaliação de resultado regulatório.</p>
+
+<h2 class="cap" id="s3">3. Conceitos básicos de economia da regulação</h2>
+<h2>3.1. Modalidades de regulação</h2>
+<h3>3.1.1. Regulação econômica</h3>
+<p class="def"><strong>Definição.</strong> Intervenção estatal que incide diretamente sobre decisões e condições econômicas dos mercados, como preços, tarifas, entrada, saída, concorrência, acesso a infraestrutura e condições de prestação.</p>
+<p class="ex"><strong>Exemplo.</strong> Regular tarifas de um serviço prestado em monopólio natural ou estabelecer regras de acesso não discriminatório a uma rede essencial.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong> Regulação econômica não significa apenas controle de preços. Também abrange concorrência, estrutura de mercado, entrada e saída, acesso e incentivos.</p>
+<h3>3.1.2. Regulação social</h3>
+<p class="def"><strong>Definição.</strong> Intervenção voltada principalmente à proteção de interesses coletivos e valores sociais, como saúde, segurança, meio ambiente, proteção do consumidor e condições de trabalho.</p>
+<p class="ex"><strong>Exemplo.</strong> Estabelecer requisitos sanitários para alimentos ou padrões de segurança para equipamentos.</p>
+<p class="nc"><strong>Não confundir.</strong> Regulação social não é necessariamente redistributiva e não se opõe de forma absoluta à regulação econômica. Uma mesma regra pode ter efeitos e finalidades econômicas e sociais.</p>
+<h3>Comparação essencial</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Regulação econômica</th>
+<th>Regulação social</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foco típico</td>
+<td>Funcionamento dos mercados</td>
+<td>Proteção de interesses coletivos</td>
+</tr>
+<tr>
+<td>Temas comuns</td>
+<td>Preços, tarifas, concorrência, entrada e acesso</td>
+<td>Saúde, segurança, meio ambiente, consumidor</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>Regra tarifária de serviço monopolista</td>
+<td>Padrão de potabilidade da água</td>
+</tr>
+<tr>
+<td>Pegadinha</td>
+<td>Não se limita a preços</td>
+<td>Não é “não econômica” em seus efeitos</td>
+</tr>
+</tbody>
+</table></div>
+<p>A OCDE também distingue, em sua classificação institucional, regulação econômica, social e administrativa. A regulação administrativa refere-se a formalidades e exigências burocráticas, como obrigações de prestação de informações e procedimentos.</p>
+<h2>3.2. Externalidades</h2>
+<h3>3.2.1. Externalidade: conceito geral</h3>
+<p class="def"><strong>Definição.</strong> Ocorre quando a ação de um agente afeta o bem-estar ou a produção de terceiros e esse efeito não é integralmente refletido nos preços ou compensado por uma transação. A externalidade pode ser positiva ou negativa.</p>
+<p class="ex"><strong>Exemplo.</strong> A poluição de um rio por uma indústria impõe prejuízos a pescadores e moradores que não participaram da decisão de produção.</p>
+<p class="nc"><strong>Não confundir.</strong> Externalidade não é simplesmente qualquer efeito sobre outra pessoa. O conceito econômico destaca efeitos sobre terceiros que não são adequadamente incorporados à decisão privada por meio dos preços ou de compensação.</p>
+<h3>3.2.2. Externalidade negativa</h3>
+<p class="def"><strong>Definição.</strong> Efeito externo que impõe custo a terceiros.</p>
+<p class="ex"><strong>Exemplo.</strong> Ruído de uma atividade industrial que reduz o bem-estar dos moradores vizinhos.</p>
+<p class="ex"><strong>Consequência econômica típica.</strong> O <mark>custo marginal social é maior que o custo marginal privado</mark>. Sem correção, a atividade pode ser produzida em quantidade superior à socialmente eficiente.</p>
+<p class="ex"><strong>Instrumentos possíveis.</strong> Tributos ou cobranças pigouvianas, limites de emissão, padrões tecnológicos, licenças, responsabilização e mercados de permissões.</p>
+<h3>3.2.3. Externalidade positiva</h3>
+<p class="def"><strong>Definição.</strong> Efeito externo que gera benefício a terceiros sem que o agente que o produz receba integralmente por esse benefício.</p>
+<p class="ex"><strong>Exemplo.</strong> A vacinação reduz não apenas o risco individual, mas também a transmissão de uma doença a outras pessoas.</p>
+<p class="ex"><strong>Consequência econômica típica.</strong> O <mark>benefício marginal social supera o benefício marginal privado</mark>. Sem incentivo, a atividade pode ser realizada em quantidade inferior à socialmente desejável.</p>
+<p class="ex"><strong>Instrumentos possíveis.</strong> Subsídios, financiamento público, provisão direta, informação e incentivos.</p>
+<h3>3.2.4. Internalização de externalidades</h3>
+<p class="def"><strong>Definição.</strong> Incorporar ao cálculo privado do agente os custos ou benefícios que antes recaíam sobre terceiros.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma cobrança proporcional à emissão de poluentes faz a empresa considerar o dano ambiental ao decidir quanto produzir e qual tecnologia utilizar.</p>
+<p class="nc"><strong>Não confundir.</strong> Internalizar não significa necessariamente eliminar todo impacto externo. Significa ajustar incentivos para que o agente considere o efeito social relevante.</p>
+<h3>Referências teóricas</h3>
+<ul>
+<li><strong>Arthur C. Pigou</strong>, <em>The Economics of Welfare</em> (1920): análise de divergências entre custos/benefícios privados e sociais e uso de tributos e subsídios corretivos.</li>
+<li><strong>Ronald Coase</strong>, “The Problem of Social Cost” (1960): importância dos direitos, dos custos de transação e da negociação na análise de externalidades. O chamado teorema de Coase depende de condições restritivas, especialmente custos de transação nulos ou suficientemente baixos; não afirma que toda externalidade se resolve espontaneamente por negociação.</li>
+</ul>
+<h2>3.3. Bens públicos e bens comuns</h2>
+<h3>3.3.1. As duas dimensões fundamentais</h3>
+<p>A economia classifica bens segundo duas características:</p><ul>
+<li><strong>Rivalidade:</strong> o uso por uma pessoa reduz a quantidade ou a possibilidade de uso por outra?</li>
+<li><strong>Exclusividade:</strong> é possível impedir, a custo razoável, que alguém utilize o bem?</li>
+</ul></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de bem</th>
+<th style="text-align: right;">Rival no consumo?</th>
+<th style="text-align: right;">Excludente?</th>
+<th>Exemplo típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bem privado</td>
+<td style="text-align: right;">Sim</td>
+<td style="text-align: right;">Sim</td>
+<td>Uma refeição comprada</td>
+</tr>
+<tr>
+<td>Bem público puro</td>
+<td style="text-align: right;">Não</td>
+<td style="text-align: right;">Não</td>
+<td>Defesa nacional</td>
+</tr>
+<tr>
+<td>Recurso comum (bem comum)</td>
+<td style="text-align: right;">Sim</td>
+<td style="text-align: right;">Difícil ou custoso excluir</td>
+<td>Estoque pesqueiro em mar aberto</td>
+</tr>
+<tr>
+<td>Bem de clube</td>
+<td style="text-align: right;">Não (até congestionamento)</td>
+<td style="text-align: right;">Sim</td>
+<td>Rodovia pedagiada pouco congestionada</td>
+</tr>
+</tbody>
+</table></div>
+<p>A classificação é econômica, não necessariamente jurídica. “Bem público” na teoria econômica não equivale automaticamente a bem público em sentido jurídico ou patrimonial.</p>
+<figure><figcaption>Matriz dos bens: cruze as duas perguntas</figcaption><div class="mx"><i></i><b>Excludente</b><b>Exclusão difícil</b><b>Rival</b><div class="n "><strong>Bem privado</strong>Refeição comprada</div><div class="n w"><strong>Recurso comum</strong>Pesca aberta → sobreuso</div><b>Não rival</b><div class="n "><strong>Bem de clube</strong>Pedágio sem congestionamento</div><div class="n w"><strong>Bem público puro</strong>Defesa nacional → carona</div></div></figure><h3>3.3.2. Bens públicos</h3>
+<p class="def"><strong>Definição.</strong> Bens não rivais e não excludentes: o consumo por uma pessoa não reduz, em condições relevantes, o consumo disponível às demais, e é difícil ou inviável excluir pessoas do benefício.</p>
+<p class="ex"><strong>Exemplo.</strong> Defesa nacional: a proteção oferecida a uma pessoa não reduz a proteção oferecida às demais, e não é viável excluir individualmente quem não pagou.</p>
+<p><strong>Problema do carona (free rider).</strong> Como as pessoas podem usufruir do bem mesmo sem contribuir, cada uma pode ter incentivo para deixar que outros financiem sua provisão. Isso pode levar à oferta privada insuficiente.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Não <mark>rivalidade</mark> não significa que o bem seja ilimitado em qualquer circunstância; congestionamento pode surgir em certos serviços.</li>
+<li>Não exclusividade não significa que ninguém pague por ele; o financiamento pode ocorrer por tributos.</li>
+<li>“Bem público” econômico não é sinônimo de “bem público” do direito administrativo.</li>
+</ul></div>
+<p class="ref"><strong>Referência teórica:</strong> Paul A. Samuelson, “The Pure Theory of Public Expenditure” (1954), formulação clássica da teoria dos bens públicos.</p>
+<h3>3.3.3. Bens comuns ou recursos de uso comum</h3>
+<p class="def"><strong>Definição.</strong> Recursos que apresentam <mark>rivalidade</mark> — o uso por uma pessoa reduz o que resta para outras — e cuja exclusão de usuários é difícil ou custosa.</p>
+<p class="ex"><strong>Exemplo.</strong> Um estoque de peixes em área de pesca de acesso aberto: a captura de um pescador reduz o estoque disponível aos demais.</p>
+<p><strong>Problema típico.</strong> A exploração individual pode gerar sobreuso ou esgotamento do recurso, pois cada usuário recebe o benefício da extração, enquanto parte do custo é compartilhada por todos.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir com bem público puro.</strong> O recurso comum é rival; o bem público puro é não rival. Essa é uma das distinções mais cobradas.</p>
+<p class="nc"><strong>Não confundir com propriedade estatal.</strong> Um recurso comum pode ser estatal, privado ou comunitário. “Comum” descreve características de uso e exclusão, não necessariamente o titular jurídico.</p>
+<p class="ref"><strong>Referência teórica:</strong> Elinor Ostrom, <em>Governing the Commons</em> (1990), demonstra que recursos comuns podem ser administrados por arranjos institucionais comunitários, sem que a única solução seja privatização ou comando estatal centralizado.</p>
+<h3>3.3.4. Problema do carona versus tragédia dos comuns</h3>
+<ul>
+<li><strong>Carona:</strong> pessoas podem usufruir de um benefício coletivo sem contribuir para financiá-lo. É especialmente associado a bens públicos não excludentes.</li>
+<li><strong>Tragédia dos comuns:</strong> usuários, individualmente incentivados a extrair mais, degradam um recurso rival de acesso difícil de controlar.</li>
+</ul>
+<p class="ex"><strong>Exemplo comparativo.</strong> Na iluminação pública, o problema é financiar um benefício do qual todos usufruem (carona). Em um lago de pesca aberto, o problema é a sobrepesca (sobreuso de recurso comum).</p>
+<h2>3.4. Assimetria de informação e problemas informacionais</h2>
+<h3>3.4.1. Assimetria de informação</h3>
+<p class="def"><strong>Definição.</strong> Situação em que as partes de uma relação econômica possuem informações diferentes, relevantes para a transação ou para o comportamento contratual.</p>
+<p class="ex"><strong>Exemplo.</strong> O prestador de um serviço conhece melhor que o consumidor a qualidade técnica e a probabilidade de falhas do produto.</p>
+<p class="nc"><strong>Não confundir.</strong> Assimetria não é simplesmente falta de informação para todos. Se ambas as partes desconhecem igualmente um fato, pode haver incerteza, mas <mark>não necessariamente assimetria</mark>.</p>
+<p><strong>Por que importa?</strong> A diferença de informação pode distorcer preços, escolhas, qualidade, contratação, monitoramento e incentivos.</p>
+<figure><figcaption>Informação assimétrica: quando ela pesa?</figcaption><div class="tl"><div class="n w"><strong>Seleção adversa</strong>Tipo ou qualidade oculta. Ex.: carro usado</div><div class="n c"><strong>✍ Contrato</strong></div><div class="n w"><strong>Risco moral</strong>Ação oculta. Ex.: segurado menos cauteloso</div></div><small>Antes (ex ante) ← contrato → depois (ex post)</small></figure><h3>3.4.2. Seleção adversa (adverse selection)</h3>
+<p class="def"><strong>Definição.</strong> Problema decorrente de informação assimétrica <strong>antes da contratação</strong> (ex ante), quando uma parte não consegue distinguir adequadamente tipos ou qualidades dos bens, serviços ou agentes. A estrutura de preços ou condições pode atrair desproporcionalmente os tipos de pior qualidade ou maior risco.</p>
+<p class="ex"><strong>Exemplo clássico.</strong> No mercado de carros usados, o vendedor conhece melhor o estado do veículo que o comprador. Se o comprador não consegue distinguir carros bons e ruins, oferece um preço médio; proprietários de carros bons podem retirar seus veículos do mercado, elevando a proporção de carros ruins.</p>
+<p class="ex"><strong>Exemplo regulatório.</strong> Uma seguradora pode não conseguir distinguir perfeitamente clientes de alto e baixo risco antes de contratar, o que afeta preços e composição da carteira.</p>
+<p class="nc"><strong>Não confundir.</strong> Seleção adversa é tipicamente um problema <strong>pré-contratual</strong>, de tipos ocultos ou qualidade não observável. Não é, em sua definição central, uma conduta oportunista posterior ao contrato.</p>
+<p class="ref"><strong>Referência teórica:</strong> George A. Akerlof, “The Market for ‘Lemons’: Quality Uncertainty and the Market Mechanism” (1970).</p>
+<h3>3.4.3. Perigo moral ou risco moral (moral hazard)</h3>
+<p class="def"><strong>Definição.</strong> Problema de informação assimétrica que surge <strong>depois da contratação</strong> (ex post), quando uma parte não consegue observar ou controlar perfeitamente as ações da outra, e a proteção contratual ou securitária altera os incentivos para assumir riscos ou agir com menor cuidado.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma pessoa plenamente segurada pode adotar menos precauções contra um risco porque não arca integralmente com as consequências financeiras de um sinistro. Isso não significa que todo segurado aja assim; descreve um incentivo potencial.</p>
+<p class="ex"><strong>Exemplo regulatório.</strong> Se uma instituição espera ser socorrida sempre que assumir riscos excessivos, pode ter incentivo para assumir riscos maiores, transferindo parte do custo potencial à coletividade.</p>
+<p class="nc"><strong>Não confundir.</strong></p><ul>
+<li><strong>Seleção adversa:</strong> informação oculta sobre o tipo ou qualidade antes do contrato.</li>
+<li><strong>Risco moral:</strong> ação ou esforço não observável, ou incentivo alterado, depois do contrato.</li>
+<li>Risco moral não é sinônimo de fraude: pode ocorrer sem mentira ou intenção ilícita.</li>
+</ul></div>
+<p class="ref"><strong>Referência teórica:</strong> Kenneth J. Arrow, “Uncertainty and the Welfare Economics of Medical Care” (1963), e a literatura de contratos e agência; Michael C. Jensen e William H. Meckling (1976) são referências para custos de agência.</p>
+<h3>3.4.4. Problema principal-agente</h3>
+<p class="def"><strong>Definição.</strong> Relação em que um principal delega uma tarefa ou decisão a um agente, mas não consegue observar perfeitamente suas ações, informações ou esforços. Os interesses podem não estar plenamente alinhados.</p>
+<p class="ex"><strong>Exemplo.</strong> O poder concedente (principal) delega a prestação de um serviço a uma concessionária (agente), mas não observa diretamente todos os custos, esforços de manutenção e decisões operacionais.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong> Principal-agente é uma estrutura geral de delegação e incentivos. Seleção adversa e risco moral são problemas informacionais que podem surgir nesse tipo de relação, mas não são sinônimos do modelo principal-agente.</p>
+<h2>3.5. Falhas de mercado</h2>
+<h3>3.5.1. Conceito geral</h3>
+<p class="def"><strong>Definição.</strong> Situações em que o funcionamento do mercado, dadas determinadas condições, não produz uma alocação eficiente de recursos — por exemplo, quando preços não refletem custos e benefícios sociais, há poder de mercado, informação assimétrica ou bens públicos.</p>
+<p class="ex"><strong>Exemplo.</strong> Um monopolista pode restringir a oferta e cobrar preço superior ao que prevaleceria em um mercado competitivo, reduzindo o excedente total.</p>
+<p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Falha de mercado é um diagnóstico econômico, não uma autorização automática para qualquer intervenção.</li>
+<li>Inequidade distributiva pode justificar política pública, mas não é necessariamente falha de mercado no sentido estrito de ineficiência alocativa.</li>
+<li>A correção estatal pode gerar custos e falhas próprias.</li>
+</ul></div>
+<h3>3.5.2. Principais espécies</h3>
+<ol>
+<li><strong>Poder de mercado/concorrência insuficiente:</strong> empresas conseguem influenciar preços ou condições de mercado.<ul>
+<li>Exemplo: monopólio protegido por barreiras de entrada.</li>
+</ul>
+</li>
+<li><strong>Externalidades:</strong> efeitos sobre terceiros não refletidos integralmente nos preços.<ul>
+<li>Exemplo: poluição.</li>
+</ul>
+</li>
+<li><strong>Bens públicos:</strong> não rivalidade e não exclusividade podem levar à provisão privada insuficiente.<ul>
+<li>Exemplo: defesa nacional.</li>
+</ul>
+</li>
+<li><strong>Recursos comuns:</strong> rivalidade e exclusão difícil podem gerar sobreuso.<ul>
+<li>Exemplo: sobrepesca.</li>
+</ul>
+</li>
+<li><strong>Assimetria de informação:</strong> diferenças informacionais podem prejudicar transações e incentivos.<ul>
+<li>Exemplo: seleção adversa em seguros.</li>
+</ul>
+</li>
+<li><strong>Mercados incompletos:</strong> certos riscos ou necessidades não encontram oferta privada adequada, mesmo quando haveria disposição a pagar.<ul>
+<li>Exemplo: ausência de seguros viáveis para determinados riscos sistêmicos.</li>
+</ul>
+</li>
+<li><strong>Monopólio natural:</strong> a estrutura de custos favorece uma única rede ou prestador para atender o mercado.<ul>
+<li>Exemplo: rede local de distribuição de água, em determinadas condições.</li>
+</ul>
+</li>
+</ol>
+<h3>3.5.3. Monopólio natural</h3>
+<p class="def"><strong>Definição.</strong> Estrutura em que, para a faixa relevante de demanda, uma única empresa consegue atender o mercado a <mark>custo total menor</mark> do que várias empresas duplicando infraestrutura, geralmente devido a elevados custos fixos e economias de escala ou de escopo.</p>
+<p class="ex"><strong>Exemplo.</strong> Construir várias redes paralelas de distribuição de água para cada residência pode ser economicamente ineficiente.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Monopólio natural não é simplesmente qualquer monopólio.</li>
+<li>Monopólio legal decorre de exclusividade instituída juridicamente.</li>
+<li>Monopólio natural decorre da estrutura econômica de custos.</li>
+<li>O fato de haver monopólio natural não significa que toda atividade associada deva ficar sem concorrência; pode haver competição em segmentos ou pela disputa do direito de operar.</li>
+</ul></div>
+<p><strong>Implicação regulatória.</strong> Como a concorrência “no mercado” pode ser limitada, podem ser usados controle tarifário, metas de qualidade, obrigações de acesso, licitação para concessão e comparação de desempenho.</p>
+<h2>3.6. Barreiras de entrada</h2>
+<h3>3.6.1. Conceito</h3>
+<p class="def"><strong>Definição.</strong> Fatores que dificultam ou impedem a entrada de novas empresas em um mercado, protegendo empresas estabelecidas da pressão competitiva.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma rede de distribuição exige investimentos iniciais muito elevados, tornando difícil a entrada de um novo concorrente que precisaria duplicar a infraestrutura.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong> Custo elevado, isoladamente, não é sempre uma barreira anticompetitiva. O ponto relevante é se a dificuldade de entrada impede ou desestimula concorrentes de modo persistente e confere proteção às empresas estabelecidas.</p>
+<h3>3.6.2. Tipos de barreiras</h3>
+<ul>
+<li><strong>Legais ou regulatórias:</strong> licenças, limites de quantidade, exclusividades, requisitos de qualificação ou autorizações.<ul>
+<li>Exemplo: número limitado de autorizações para operar determinado serviço.</li>
+</ul>
+</li>
+<li><strong>Estruturais ou econômicas:</strong> economias de escala, custos irrecuperáveis (sunk costs), controle de infraestrutura essencial, efeitos de rede.<ul>
+<li>Exemplo: alto custo de construir uma rede física.</li>
+</ul>
+</li>
+<li><strong>Estratégicas:</strong> condutas de empresas estabelecidas destinadas a dificultar a entrada, como contratos de exclusividade ou práticas de fechamento de mercado, quando ilícitas ou anticompetitivas conforme o contexto.<ul>
+<li>Exemplo: contratos que tornam economicamente inviável a contratação de fornecedores rivais.</li>
+</ul>
+</li>
+</ul>
+<h3>3.6.3. Barreiras regulatórias: necessárias ou excessivas?</h3>
+<p>Uma exigência de entrada pode proteger interesses legítimos — segurança, saúde, estabilidade e qualidade —, mas também pode restringir concorrência sem benefício proporcional.</p>
+<p class="ex"><strong>Exemplo comparativo.</strong></p><ul>
+<li>Exigir habilitação técnica de profissionais que realizam procedimentos de alto risco pode ser justificável.</li>
+<li>Exigir autorização escassa ou condição sem relação com o risco ou a qualidade pode criar barreira artificial e proteger incumbentes.</li>
+</ul></div>
+<div class="ncb"><p class="nc"><strong>Pegadinha.</strong> Nem toda barreira regulatória é indevida; nem toda regulação de entrada é justificável. A análise depende da finalidade, adequação, necessidade, proporcionalidade e efeitos concorrenciais.</p>
+
+<h2 class="cap" id="s4">4. Estado e regulação</h2>
+<h2>4.1. Estado regulador</h2>
+<p class="def"><strong>Definição.</strong> Modelo de atuação em que o Estado, sem necessariamente executar diretamente todas as atividades econômicas ou serviços, estabelece regras, organiza incentivos, fiscaliza e controla a prestação por agentes públicos ou privados.</p>
+<p class="ex"><strong>Exemplo.</strong> O Estado delega a operação de uma rodovia a uma concessionária, mas conserva funções de planejamento, definição de obrigações, acompanhamento, fiscalização e aplicação de medidas previstas no regime jurídico.</p>
+<p class="nc"><strong>Não confundir.</strong></p><ul>
+<li><strong>Estado produtor/prestador:</strong> atua diretamente na produção ou prestação.</li>
+<li><strong>Estado regulador:</strong> define e supervisiona condições de atuação.</li>
+<li><strong>Estado regulador não é Estado ausente:</strong> a delegação da execução pode exigir atuação pública intensa e contínua.</li>
+</ul></div>
+<h2>4.2. Regulação: conceito</h2>
+<p class="def"><strong>Definição ampla.</strong> Conjunto de instrumentos jurídicos e institucionais pelos quais o poder público estabelece requisitos, limites, incentivos e procedimentos para orientar comportamentos de empresas e cidadãos e perseguir objetivos públicos.</p>
+<p class="def"><strong>Definição econômica mais estrita.</strong> Intervenção estatal sobre decisões e condições de funcionamento de atividades econômicas, especialmente preços, entrada, saída, concorrência, qualidade e acesso.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma agência estabelece padrões de qualidade, acompanha indicadores, fiscaliza prestadores e aplica sanções quando constatado descumprimento.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Regulação não é apenas edição de normas: inclui implementação, fiscalização, monitoramento e revisão.</li>
+<li>Regulação não é sinônimo de regulamentação. “Regulamentação” costuma designar, em sentido jurídico mais específico, a edição de atos normativos para detalhar ou viabilizar a aplicação da lei; “regulação” pode abranger um conjunto mais amplo de funções.</li>
+<li>Regulação não é necessariamente exercida apenas por agências: diferentes órgãos e Poderes podem exercer funções regulatórias, conforme a competência legal.</li>
+</ul></div>
+<h2>4.3. Desregulação (deregulation)</h2>
+<p class="def"><strong>Definição.</strong> Redução, remoção ou revogação de regras e controles estatais sobre determinada atividade ou mercado, com o propósito de ampliar liberdade econômica, reduzir custos ou aumentar a concorrência.</p>
+<p class="ex"><strong>Exemplo.</strong> Remover uma exigência de autorização prévia que se tornou desnecessária, substituindo-a, se adequado, por fiscalização posterior baseada em risco.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Desregulação não significa necessariamente privatização.</li>
+<li>Privatização altera a titularidade ou o controle de ativos/empresas; desregulação altera o conjunto de regras e controles.</li>
+<li>Desregulação não é sinônimo de ausência completa de Estado: podem permanecer normas gerais, defesa da concorrência, proteção do consumidor e regras de segurança.</li>
+<li>Reduzir regras sem avaliar riscos pode aumentar danos, externalidades ou assimetrias.</li>
+</ul></div>
+<h2>4.4. Re-regulação (reregulation)</h2>
+<p class="def"><strong>Definição.</strong> Reorganização, substituição, atualização ou introdução de regras após uma fase de desregulação ou diante de mudanças tecnológicas, econômicas e sociais. Pode significar tanto reconstruir controles quanto criar um regime regulatório diferente e mais adequado.</p>
+<p class="ex"><strong>Exemplo.</strong> Após liberalizar um setor, o Estado institui regras de acesso não discriminatório à infraestrutura essencial e padrões mínimos de qualidade para evitar abuso de poder de mercado.</p>
+<div class="ncb"><p class="nc"><strong>Não confundir.</strong></p><ul>
+<li>Re-regulação não significa necessariamente voltar ao modelo anterior.</li>
+<li>Não é o simples aumento da quantidade de normas: pode envolver simplificação, substituição e melhor desenho regulatório.</li>
+<li>Pode ocorrer sem desregulação prévia, como resposta a novas tecnologias ou riscos.</li>
+</ul></div>
+<h2>4.5. Falhas de governo</h2>
+<h3>4.5.1. Conceito</h3>
+<p class="def"><strong>Definição.</strong> Situações em que a ação estatal, por limitações de informação, incentivos, desenho institucional, capacidade administrativa ou influência de grupos, produz resultados ineficientes, ineficazes ou contrários ao interesse público.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma regra criada para proteger consumidores acaba elevando custos de entrada sem benefício proporcional, reduzindo a concorrência e aumentando preços.</p>
+<p class="nc"><strong>Não confundir.</strong> Falha de governo não é qualquer decisão pública com a qual alguém discorde. É um problema analítico sobre desempenho, incentivos, custos e consequências da intervenção.</p>
+<h3>4.5.2. Principais formas</h3>
+<h4>a) Captura regulatória</h4>
+<p class="def"><strong>Definição.</strong> Situação em que a agência ou o processo regulatório passa a favorecer de modo sistemático os interesses do setor regulado ou de grupos específicos, em detrimento do interesse público.</p>
+<p class="ex"><strong>Exemplo.</strong> Uma agência adota exigências que protegem empresas já estabelecidas contra novos concorrentes, sem justificativa técnica proporcional.</p>
+<p class="nc"><strong>Não confundir.</strong> Participação de empresas em consultas públicas não é, por si só, captura. O problema é a influência indevida ou desbalanceada sobre decisões e resultados.</p>
+<p class="ref"><strong>Referência teórica:</strong> George J. Stigler, “The Theory of Economic Regulation” (1971), que analisa a regulação como possível objeto de disputa e captura por grupos de interesse.</p>
+<h4>b) Busca de renda (rent seeking)</h4>
+<p class="def"><strong>Definição.</strong> Emprego de recursos para obter vantagens econômicas por meio de influência sobre decisões públicas, privilégios, restrições à concorrência ou transferências, em vez de criar valor produtivo.</p>
+<p class="ex"><strong>Exemplo.</strong> Empresas gastam recursos para obter uma reserva de mercado sem que isso corresponda a ganho de produtividade ou qualidade.</p>
+<p class="nc"><strong>Não confundir.</strong> Busca de renda não é o mesmo que obter lucro em atividade produtiva. O foco é a tentativa de capturar benefícios por meio de privilégios ou influência política.</p>
+<p class="ref"><strong>Referência teórica:</strong> Gordon Tullock (1967), “The Welfare Costs of Tariffs, Monopolies, and Theft”, e Anne Krueger (1974), “The Political Economy of the Rent-Seeking Society”.</p>
+<h4>c) Excesso de burocracia e custos de conformidade</h4>
+<p class="def"><strong>Definição.</strong> Exigências administrativas desnecessárias, redundantes ou desproporcionais que consomem recursos sem produzir benefício público correspondente.</p>
+<p class="ex"><strong>Exemplo.</strong> Exigir repetidamente documentos que o próprio Estado já possui, sem razão de segurança ou controle.</p>
+<p class="nc"><strong>Não confundir.</strong> Procedimento administrativo não é automaticamente burocracia excessiva. Procedimentos podem assegurar legalidade, transparência, igualdade e controle.</p>
+<h4>d) Informação limitada e erro de desenho</h4>
+<p class="def"><strong>Definição.</strong> O governo pode não dispor de dados ou conhecimento suficientes para prever efeitos de uma regra ou pode escolher instrumentos inadequados ao problema.</p>
+<p class="ex"><strong>Exemplo.</strong> Fixar um teto tarifário abaixo do necessário para cobrir custos eficientes e investimentos, provocando deterioração da qualidade ou descontinuidade do serviço.</p>
+<p class="nc"><strong>Não confundir.</strong> A existência de incerteza não torna a regulação impossível; exige análise de alternativas, monitoramento, revisão e mecanismos adaptativos.</p>
+<h4>e) Inconsistência temporal e instabilidade regulatória</h4>
+<p class="def"><strong>Definição.</strong> Ocorre quando o governo tem incentivos para alterar, depois de realizados investimentos, as condições que haviam sido prometidas ou consideradas no momento da decisão privada.</p>
+<p class="ex"><strong>Exemplo.</strong> Após uma empresa realizar investimento irreversível em infraestrutura, o poder público muda inesperadamente as regras econômicas de modo a comprometer a recuperação do investimento, sem base contratual ou legal adequada.</p>
+<p class="nc"><strong>Não confundir.</strong> Revisar regras diante de fatos novos não é, por si só, inconsistência temporal. O problema envolve oportunismo, credibilidade e previsibilidade.</p>
+<h4>f) Fragmentação e sobreposição institucional</h4>
+<p class="def"><strong>Definição.</strong> Competências mal coordenadas, duplicidade de exigências ou decisões contraditórias entre órgãos públicos.</p>
+<p class="ex"><strong>Exemplo.</strong> Dois órgãos exigem procedimentos incompatíveis para a mesma atividade, sem coordenação ou definição clara de responsabilidades.</p>
+<p class="nc"><strong>Não confundir.</strong> Controle por múltiplas instituições pode ser legítimo; a falha está na sobreposição disfuncional, não na existência de controles e freios institucionais.</p>
+<h3>4.5.3. Como reduzir falhas de governo</h3>
+<ul>
+<li>Definir claramente o problema e os objetivos da intervenção.</li>
+<li>Comparar alternativas regulatórias e não regulatórias.</li>
+<li>Realizar AIR quando aplicável.</li>
+<li>Consultar interessados e publicar fundamentos e dados, preservados os sigilos legais.</li>
+<li>Evitar conflitos de interesse e ampliar transparência.</li>
+<li>Justificar tecnicamente decisões e sanções.</li>
+<li>Monitorar resultados e revisar regras que não funcionem.</li>
+<li>Avaliar efeitos sobre concorrência, inovação, custos e grupos vulneráveis.</li>
+<li>Garantir coordenação institucional e mecanismos de prestação de contas.</li>
+</ul>
+
+<h2 class="cap" id="s5">5. Relações conceituais e pegadinhas recorrentes</h2>
+<h2>5.1. Seleção adversa × risco moral</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Seleção adversa</th>
+<th>Risco moral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Momento típico</td>
+<td>Antes do contrato</td>
+<td>Depois do contrato</td>
+</tr>
+<tr>
+<td>Informação problemática</td>
+<td>Tipo, qualidade ou risco oculto</td>
+<td>Ação, esforço ou comportamento não observável</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>Comprador não distingue carro bom de carro ruim</td>
+<td>Segurado reduz precauções porque está protegido</td>
+</tr>
+<tr>
+<td>Palavra-chave</td>
+<td>Tipo oculto</td>
+<td>Ação oculta/incentivo</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5.2. Bem público × recurso comum</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Bem público puro</th>
+<th>Recurso comum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rivalidade</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Exclusão</td>
+<td>Difícil</td>
+<td>Difícil</td>
+</tr>
+<tr>
+<td>Problema típico</td>
+<td>Carona e subprovisão</td>
+<td>Sobreuso e esgotamento</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>Defesa nacional</td>
+<td>Estoque pesqueiro aberto</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5.3. Externalidade × assimetria de informação</h2>
+<ul>
+<li><strong>Externalidade:</strong> uma decisão afeta terceiros fora da transação, sem que o efeito seja adequadamente incorporado.</li>
+<li><strong>Assimetria informacional:</strong> partes de uma relação possuem informações relevantes diferentes.</li>
+<li><strong>Exemplo de externalidade:</strong> poluição que prejudica moradores.</li>
+<li><strong>Exemplo de assimetria:</strong> vendedor sabe mais que comprador sobre a qualidade de um veículo.</li>
+</ul>
+<p>Uma situação pode conter ambos os problemas, mas eles não são equivalentes.</p>
+<h2>5.4. Regulação econômica × regulação social</h2>
+<ul>
+<li>Econômica: foco direto em funcionamento do mercado, preços, acesso e concorrência.</li>
+<li>Social: foco direto em saúde, segurança, meio ambiente e proteção de interesses coletivos.</li>
+<li>Uma mesma medida pode ter dupla finalidade e efeitos cruzados.</li>
+</ul>
+<h2>5.5. Desregulação × privatização × liberalização</h2>
+<ul>
+<li><strong>Desregulação:</strong> redução ou remoção de regras e controles.</li>
+<li><strong>Privatização:</strong> transferência de propriedade ou controle de empresa/ativo estatal para o setor privado, conforme o regime jurídico.</li>
+<li><strong>Liberalização:</strong> abertura de atividade à concorrência ou à participação de novos agentes.</li>
+<li>Podem ocorrer em conjunto, mas são processos diferentes. Privatizar um monopólio sem abrir o mercado ou regular o acesso pode apenas substituir um monopólio público por um privado.</li>
+</ul>
+<h2>5.6. Monopólio natural × monopólio legal</h2>
+<ul>
+<li><strong>Natural:</strong> decorre da estrutura de custos e da escala eficiente.</li>
+<li><strong>Legal:</strong> decorre de exclusividade estabelecida pelo ordenamento jurídico.</li>
+<li>Um monopólio pode ser natural e também receber proteção legal, mas os conceitos identificam causas distintas.</li>
+</ul>
+<h2>5.7. Regulação × regulamentação</h2>
+<ul>
+<li><strong>Regulação:</strong> conjunto amplo de atividades, instrumentos e instituições de orientação e controle.</li>
+<li><strong>Regulamentação:</strong> em uso jurídico corrente, edição de normas para detalhar a execução da lei.</li>
+<li>Em textos de economia e administração pública, os termos podem aparecer com sentidos próximos; leia o contexto antes de concluir que são rigorosamente sinônimos.</li>
+</ul>
+<h2>5.8. Falha de mercado × falha de governo</h2>
+<ul>
+<li><strong>Falha de mercado:</strong> o mercado não produz resultado eficiente ou socialmente desejável sob certas condições.</li>
+<li><strong>Falha de governo:</strong> a intervenção pública também pode produzir resultado ruim ou piorar o problema.</li>
+<li>A análise adequada compara alternativas concretas, e não um mercado ideal com um Estado ideal.</li>
+</ul>
+<h2>5.9. Instrumento regulatório × objetivo regulatório</h2>
+<ul>
+<li><strong>Objetivo:</strong> o resultado pretendido (por exemplo, reduzir acidentes).</li>
+<li><strong>Instrumento:</strong> o meio escolhido (por exemplo, padrão de segurança, inspeção, treinamento ou incentivo).</li>
+<li>Uma questão pode inverter os termos: “reduzir emissões” é objetivo; “tributar emissões” é instrumento.</li>
+</ul>
+
+<h2 class="cap" id="s6">6. Referências teóricas e normativas para aprofundamento</h2>
+<h2>6.1. Referências teóricas clássicas</h2>
+<ol>
+<li><strong>PIGOU, Arthur C.</strong> <em>The Economics of Welfare</em>. 1920. Referência clássica para externalidades, custos sociais e instrumentos corretivos.</li>
+<li><strong>COASE, Ronald H.</strong> “The Problem of Social Cost”. <em>Journal of Law and Economics</em>, 1960. Direitos, custos de transação e negociação na solução de conflitos de externalidades.</li>
+<li><strong>SAMUELSON, Paul A.</strong> “The Pure Theory of Public Expenditure”. <em>The Review of Economics and Statistics</em>, 1954. Formulação clássica dos bens públicos.</li>
+<li><strong>AKERLOF, George A.</strong> “The Market for ‘Lemons’: Quality Uncertainty and the Market Mechanism”. <em>The Quarterly Journal of Economics</em>, 1970. Assimetria informacional e seleção adversa.</li>
+<li><strong>ARROW, Kenneth J.</strong> “Uncertainty and the Welfare Economics of Medical Care”. <em>The American Economic Review</em>, 1963. Incerteza, informação e problemas nos mercados de saúde e seguros.</li>
+<li><strong>STIGLER, George J.</strong> “The Theory of Economic Regulation”. <em>The Bell Journal of Economics and Management Science</em>, 1971. Teoria econômica da regulação e captura por grupos de interesse.</li>
+<li><strong>TULLOCK, Gordon.</strong> “The Welfare Costs of Tariffs, Monopolies, and Theft”. <em>Western Economic Journal</em>, 1967. Custos sociais da busca de renda.</li>
+<li><strong>KRUEGER, Anne O.</strong> “The Political Economy of the Rent-Seeking Society”. <em>The American Economic Review</em>, 1974. Desenvolvimento da análise de rent seeking.</li>
+<li><strong>OSTROM, Elinor.</strong> <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. 1990. Governança de recursos comuns e instituições coletivas.</li>
+<li><strong>JENSEN, Michael C.; MECKLING, William H.</strong> “Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure”. <em>Journal of Financial Economics</em>, 1976. Relações principal-agente e custos de agência.</li>
+<li><strong>POSNER, Richard A.</strong> “Theories of Economic Regulation”. <em>The Bell Journal of Economics and Management Science</em>, 1974. Discussão de teorias econômicas da regulação.</li>
+</ol>
+<h2>6.2. Referências institucionais e brasileiras</h2>
+<ol>
+<li><strong>BRASIL. Constituição da República Federativa do Brasil de 1988.</strong> Especialmente arts. 170 a 175, sobre ordem econômica, atuação do Estado e prestação de serviços públicos.</li>
+<li><strong>BRASIL. Lei nº 13.848, de 25 de junho de 2019.</strong> Dispõe sobre a gestão, a organização, o processo decisório e o controle social das agências reguladoras federais. Destaques: art. 4º (<mark>adequação entre meios e fins</mark>), art. 5º (motivação), art. 6º (AIR) e art. 9º (consulta pública).</li>
+<li><strong>BRASIL. Decreto nº 10.411, de 30 de junho de 2020.</strong> Regulamenta a análise de impacto regulatório e a avaliação de resultado regulatório.</li>
+<li><strong>OCDE.</strong> <em>Regulatory Policy and Governance: Supporting Economic Growth and Serving the Public Interest</em>. 2011. Referência sobre política regulatória, qualidade, transparência e governança.</li>
+<li><strong>OCDE.</strong> <em>Recommendation of the Council on Regulatory Policy and Governance</em>. 2012. Princípios de política regulatória e governança.</li>
+<li><strong>OCDE.</strong> <em>Regulatory Impact Assessment</em>. Materiais e recomendações sobre análise de impacto regulatório e avaliação de alternativas.</li>
+</ol>
+<h2>6.3. Leituras online úteis</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13848.htm">Lei nº 13.848/2019 — texto no Planalto</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10411.htm">Decreto nº 10.411/2020 — texto no Planalto</a></li>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.1787/9789264116573-en">OCDE — Regulatory Policy and Governance (2011)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.oecd.org/en/topics/regulatory-policy.html">OCDE — visão geral da política regulatória</a></li>
+<li><a target="_blank" rel="noopener" href="https://enciclopediajuridica.pucsp.br/verbetes/regulacao-juridica/">PUC-SP — Regulação jurídica, Enciclopédia Jurídica</a></li>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.2307/1879431">Akerlof — The Market for “Lemons” (1970), DOI</a></li>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.1086/466560">Coase — The Problem of Social Cost (1960), DOI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cambridge.org/core/books/governing-the-commons/">Ostrom — Governing the Commons, Cambridge University Press</a></li>
+</ul>
+
+<h2 class="cap" id="s7">7. Síntese para revisão rápida</h2>
+<ul>
+<li><strong>Regulação estatal:</strong> intervenção por regras, incentivos, fiscalização e outros instrumentos para perseguir objetivos públicos.</li>
+<li><strong>Pressuposto:</strong> existência de problema público, competência jurídica, instrumento viável e justificativa proporcional.</li>
+<li><strong>Objetivos:</strong> concorrência, eficiência, proteção do consumidor, saúde, segurança, meio ambiente, qualidade, continuidade e universalização.</li>
+<li><strong>Instrumentos:</strong> comando e controle, licenças, tarifas, padrões de desempenho, incentivos, informação, contratos, AIR e participação social.</li>
+<li><strong>Regulação econômica:</strong> atua diretamente sobre preços, concorrência, entrada, saída e acesso.</li>
+<li><strong>Regulação social:</strong> protege saúde, segurança, meio ambiente e outros interesses coletivos.</li>
+<li><strong>Externalidade:</strong> efeito sobre terceiros não incorporado adequadamente à decisão privada.</li>
+<li><strong>Bem público puro:</strong> não rival e não excludente; tende a gerar problema de carona.</li>
+<li><strong>Recurso comum:</strong> rival e de exclusão difícil; pode gerar sobreuso.</li>
+<li><strong>Assimetria de informação:</strong> partes possuem informações relevantes diferentes.</li>
+<li><strong>Seleção adversa:</strong> informação sobre tipo/qualidade oculta antes do contrato.</li>
+<li><strong>Risco moral:</strong> ação ou esforço não observável após o contrato, com incentivos alterados.</li>
+<li><strong>Falha de mercado:</strong> resultado de mercado ineficiente em determinadas condições.</li>
+<li><strong>Barreira de entrada:</strong> fator que dificulta a entrada de concorrentes.</li>
+<li><strong>Estado regulador:</strong> Estado que estabelece e supervisiona regras, mesmo quando não presta diretamente o serviço.</li>
+<li><strong>Falha de governo:</strong> intervenção pública que falha por problemas de informação, incentivos, captura, burocracia ou desenho.</li>
+<li><strong>Desregulação:</strong> redução ou remoção de controles.</li>
+<li><strong>Re-regulação:</strong> reorganização ou criação de regras em novo contexto; não é necessariamente retorno ao modelo anterior.</li>
+</ul>
+<figure><figcaption>Roteiro de prova: qual é o problema?</figcaption><ol class="fl"><li><span>Um terceiro, fora da transação, é afetado?</span><b>Sim → Externalidade: custo (negativa) ou benefício (positiva)</b></li><li><span>Uma empresa consegue influenciar preços?</span><b>Sim → Poder de mercado; se uma só rede custa menos, monopólio natural</b></li><li><span>O bem é não rival e não excludente?</span><b>Sim → Bem público: carona e subprovisão</b></li><li><span>É rival, mas é difícil excluir?</span><b>Sim → Recurso comum: sobreuso</b></li><li><span>As partes sabem coisas diferentes?</span><b>Sim → Assimetria: antes do contrato, seleção adversa; depois, risco moral</b></li></ol><small>Os problemas podem coexistir: passe por todas as perguntas.</small></figure><h2 class="cap" id="s8">8. Como raciocinar em questões de prova</h2>
+<ol>
+<li>Identifique <strong>qual problema</strong> está descrito: externalidade, poder de mercado, bem público, recurso comum ou informação assimétrica.</li>
+<li>Se o enunciado tratar de informação, pergunte <strong>quando</strong> a informação importa: antes do contrato (seleção adversa) ou depois (risco moral).</li>
+<li>Se tratar de bens, verifique as duas dimensões: <strong>rivalidade</strong> e <strong>exclusividade</strong>.</li>
+<li>Separe <strong>objetivo</strong> de <strong>instrumento</strong>: proteger a saúde é objetivo; exigir padrão sanitário é instrumento.</li>
+<li>Pergunte se o Estado está atuando para corrigir mercado, proteger interesse social ou ambos.</li>
+<li>Não presuma que toda intervenção é eficiente: considere custos regulatórios e falhas de governo.</li>
+<li>Não trate desregulação como privatização, nem regulação como mera edição de normas.</li>
+<li>Em questões sobre agências, confira a base legal, a competência, a motivação, a proporcionalidade, a AIR e a participação social.</li>
+</ol>
+
+<p><em>Material de estudo. As definições econômicas são sínteses didáticas de referências clássicas; a aplicação jurídica concreta depende da Constituição, da legislação setorial, dos contratos e dos atos normativos vigentes.</em></p></main></div><script>
+const q=s=>document.querySelectorAll(s),c=[...q('#cond input')],r=document.getElementById('res');
+function f(){const x=c.filter(i=>!i.checked).map(i=>i.parentNode.textContent.trim().toLowerCase());r.textContent=x.length?'Ainda falta: '+x.join('; ')+'.':'Pressupostos atendidos. Agora compare alternativas e custos.';r.className='n '+(x.length?'w':'c')}c.forEach(i=>i.onchange=f);f();
+document.getElementById('rv').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('rev'));
+document.getElementById('gr').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);q('mark').forEach(m=>m.style.background=on?'':'transparent')};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+document.getElementById('bs').oninput=e=>{const t=norm(e.target.value.trim());let g=[],gs=[];for(const el of document.querySelector('.txt').children){if(/^H[1-4]$/.test(el.tagName)){g=[el];gs.push(g)}else if(g.length)g.push(el);else{g=[el];gs.push(g)}}let n=0;gs.forEach(g=>{const v=!t||norm(g.map(x=>x.textContent).join(' ')).includes(t);if(v)n++;g.forEach(x=>x.hidden=!v)});document.getElementById('nr').textContent=t&&!n?'Nenhum trecho encontrado. Tente outro termo.':''};
+</script></body></html>
